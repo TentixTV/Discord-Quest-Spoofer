@@ -2,7 +2,7 @@
   <img src="DQS.png" alt="DQS Logo" width="120" />
 </p>
 
-<h1 align="center">DQS // Discord Quest Spoofer — V8.0.000</h1>
+<h1 align="center">DQS // Discord Quest Spoofer — V8.0.100</h1>
 
 <p align="center">
   <strong>Global Seasonal Edition • Completador Automático de Misiones de Discord y Simulador de Juegos</strong>
@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/TentixTV/Discord-Quest-Spoofer/releases/latest">
-    <img src="https://img.shields.io/badge/Release-V8.0.000-5865F2?style=for-the-badge&logo=github" alt="Release V8.0.000" />
+    <img src="https://img.shields.io/badge/Release-V8.0.100-5865F2?style=for-the-badge&logo=github" alt="Release V8.0.100" />
   </a>
   <a href="https://github.com/TentixTV/Discord-Quest-Spoofer/stargazers">
     <img src="https://img.shields.io/github/stars/TentixTV/Discord-Quest-Spoofer?style=for-the-badge&color=facc15" alt="GitHub Stars" />
@@ -70,6 +70,18 @@
 4. ¡Abre **DQS**, elige tu idioma y disfruta!
 
 > **⚠️ Aviso de Seguridad**: Descarga DQS **únicamente desde este repositorio oficial de GitHub**.
+
+---
+
+## 🏆 Salón de la Fama OG Supporters (Primeras 100 Estrellas)
+
+¡Todos los que den una estrella entre los **primeros 100 usuarios** se añaden automáticamente aquí con su `@usuario` como agradecimiento por apoyar este proyecto desde el inicio!
+
+<!-- OG_SUPPORTERS_START -->
+**🌟 OG Supporters (3 / 100):**
+
+[@TentixTV](https://github.com/TentixTV) • [@LoserKing1911](https://github.com/LoserKing1911) • [@EnergyBal](https://github.com/EnergyBal)
+<!-- OG_SUPPORTERS_END -->
 
 ---
 

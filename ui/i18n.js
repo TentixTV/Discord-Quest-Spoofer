@@ -100,6 +100,9 @@
             // Videos Tab
             videos_heading: "OFFICIAL QUEST VIDEOS & TRAILERS",
             videos_desc: "Direct 720p HD MP4 playback with live Discord progress sync or 1-click Express completion.",
+            videos_alpha_badge: "ALPHA",
+            videos_alpha_title: "ALPHA FEATURE — STILL IN DEVELOPMENT",
+            videos_alpha_desc: "This video player & auto-watch feature is currently in ALPHA and does not yet work completely for all Discord quests. For 100% reliable completion, use the Quests tab.",
             videos_watch_all_btn: "AUTO-WATCH ALL VIDEOS",
             videos_empty_title: "NO VIDEO QUESTS AVAILABLE",
             videos_empty_desc: "There are currently no open video quests or trailers available.",
@@ -151,10 +154,19 @@
             update_banner_dismiss: "Dismiss",
 
             // First-Launch Language Modal
-            lang_modal_title: "WELCOME TO DQS v8.0.000",
-            lang_modal_sub: "Choose your preferred language to get started. You can change this anytime by clicking your profile.",
-            lang_modal_continue: "CONTINUE",
-            lang_modal_star_hint: "Solo-developer project • Please consider starring us on GitHub!",
+            lang_modal_title: "Choose your language",
+            lang_modal_sub: "Select your preferred interface language. You can change it anytime from your profile.",
+            lang_modal_continue: "Continue",
+            lang_modal_star_hint: "Solo-developer project • Built with passion",
+
+            // Startup Star Modal (OG Supporter)
+            star_modal_badge: "OG SUPPORTER • FIRST 100 STARS",
+            star_modal_title: "Leave a Star on GitHub",
+            star_modal_desc: "DQS is a 100% free one-man project and takes huge effort to keep up-to-date with Discord. A quick Star on GitHub supports me massively!",
+            star_modal_og_note: "Every stargazer among the first 100 is automatically honored with their @username in all READMEs as an OG Supporter!",
+            star_modal_btn: "Star on GitHub",
+            star_modal_dont_ask: "Do not ask again",
+            star_modal_later: "Maybe later",
 
             // Seasons
             season_auto: "Auto (Calendar)",
@@ -261,6 +273,9 @@
 
             videos_heading: "OFFIZIELLE QUEST-VIDEOS & TRAILER",
             videos_desc: "Direkte 720p HD MP4 Wiedergabe mit Live-Discord-Fortschritt oder 1-Klick Express-Abschluss.",
+            videos_alpha_badge: "ALPHA",
+            videos_alpha_title: "ALPHA-FUNKTION — NOCH NICHT VOLLSTÄNDIG",
+            videos_alpha_desc: "Dieses Video-Feature befindet sich noch in der ALPHA-Phase und funktioniert noch nicht bei allen Discord-Quests vollständig. Nutze für 100% zuverlässige Abschlüsse den Quests-Tab.",
             videos_watch_all_btn: "ALLE VIDEOS AUTO-ANSCHAUEN",
             videos_empty_title: "KEINE VIDEO-QUESTS VERFÜGBAR",
             videos_empty_desc: "Aktuell sind keine offenen Video-Quests oder Trailer vorhanden.",
@@ -307,10 +322,18 @@
             update_banner_ignore: "IGNORIEREN",
             update_banner_dismiss: "Schließen",
 
-            lang_modal_title: "WILLKOMMEN BEI DQS v8.0.000",
-            lang_modal_sub: "Wähle deine bevorzugte Sprache für die App. Du kannst dies jederzeit über dein Profil oben rechts ändern.",
-            lang_modal_continue: "WEITER",
-            lang_modal_star_hint: "Ein-Mann-Projekt • Unterstütze mich gerne mit einem Stern auf GitHub!",
+            lang_modal_title: "Wähle deine Sprache",
+            lang_modal_sub: "Wähle deine bevorzugte App-Sprache. Du kannst sie jederzeit über dein Profil oben rechts ändern.",
+            lang_modal_continue: "Weiter",
+            lang_modal_star_hint: "Ein-Mann-Projekt • Mit Leidenschaft entwickelt",
+
+            star_modal_badge: "OG SUPPORTER • ERSTE 100 STERNE",
+            star_modal_title: "Lass einen Stern auf GitHub da",
+            star_modal_desc: "DQS ist ein 100% kostenloses Ein-Mann-Projekt und es ist sehr aufwendig, alles immer aktuell zu halten. Ein kurzer Stern auf GitHub unterstützt mich enorm!",
+            star_modal_og_note: "Die ersten 100 Supporter, die einen Stern geben, werden automatisch mit ihrem @Namen als OG Supporter in jeder README geehrt!",
+            star_modal_btn: "Auf GitHub sternen",
+            star_modal_dont_ask: "Nicht mehr fragen",
+            star_modal_later: "Später",
 
             season_auto: "Auto (Kalender)",
             season_winter: "Winter Schnee",
@@ -416,6 +439,9 @@
 
             videos_heading: "VIDEOS Y TRÁILERS OFICIALES DE MISIONES",
             videos_desc: "Reproducción 720p HD MP4 con sincronización en vivo o finalización Express en 1 clic.",
+            videos_alpha_badge: "ALPHA",
+            videos_alpha_title: "FUNCIÓN ALPHA — AÚN EN DESARROLLO",
+            videos_alpha_desc: "Esta función de video está en fase ALPHA y todavía no funciona completamente en todas las misiones. Usa la pestaña Misiones para completar al 100%.",
             videos_watch_all_btn: "VER TODOS LOS VIDEOS AUTO",
             videos_empty_title: "NO HAY VIDEOS DISPONIBLES",
             videos_empty_desc: "Actualmente no hay misiones de video ni tráilers abiertos.",
@@ -462,10 +488,18 @@
             update_banner_ignore: "IGNORAR",
             update_banner_dismiss: "Cerrar",
 
-            lang_modal_title: "BIENVENIDO A DQS v8.0.000",
-            lang_modal_sub: "Elige tu idioma preferido para empezar. Puedes cambiarlo en cualquier momento desde tu perfil.",
-            lang_modal_continue: "CONTINUAR",
-            lang_modal_star_hint: "Proyecto de un solo desarrollador • ¡Apóyame con una estrella en GitHub!",
+            lang_modal_title: "Elige tu idioma",
+            lang_modal_sub: "Selecciona el idioma de la aplicación. Puedes cambiarlo en cualquier momento desde tu perfil.",
+            lang_modal_continue: "Continuar",
+            lang_modal_star_hint: "Proyecto individual • Hecho con pasión",
+
+            star_modal_badge: "OG SUPPORTER • PRIMERAS 100 ESTRELLAS",
+            star_modal_title: "Deja una Estrella en GitHub",
+            star_modal_desc: "DQS es un proyecto gratuito de un solo desarrollador y cuesta mucho mantenerlo actualizado. ¡Una estrella en GitHub ayuda muchísimo!",
+            star_modal_og_note: "¡Los primeros 100 usuarios que den estrella aparecen automáticamente con su @usuario en todos los README como OG Supporters!",
+            star_modal_btn: "Dar Estrella en GitHub",
+            star_modal_dont_ask: "No volver a preguntar",
+            star_modal_later: "Más tarde",
 
             season_auto: "Auto (Calendario)",
             season_winter: "Nieve de Invierno",
@@ -571,6 +605,9 @@
 
             videos_heading: "ОФИЦИАЛЬНЫЕ ВИДЕО И ТРЕЙЛЕРЫ КВЕСТОВ",
             videos_desc: "Прямое воспроизведение 720p HD MP4 с синхронизацией прогресса в Discord или Экспресс в 1 клик.",
+            videos_alpha_badge: "ALPHA",
+            videos_alpha_title: "АЛЬФА-ФУНКЦИЯ — ЕЩЁ В РАЗРАБОТКЕ",
+            videos_alpha_desc: "Эта функция видео находится в стадии ALPHA и пока работает не полностью для всех квестов Discord. Для 100% надёжности используйте вкладку Квесты.",
             videos_watch_all_btn: "АВТО-ПРОСМОТР ВСЕХ ВИДЕО",
             videos_empty_title: "НЕТ ВИДЕО-КВЕСТОВ",
             videos_empty_desc: "Сейчас нет открытых видео-квестов или трейлеров.",
@@ -617,10 +654,18 @@
             update_banner_ignore: "ИГНОРИРОВАТЬ",
             update_banner_dismiss: "Закрыть",
 
-            lang_modal_title: "ДОБРО ПОЖАЛОВАТЬ В DQS v8.0.000",
-            lang_modal_sub: "Выберите язык приложения. Вы всегда можете изменить его, нажав на профиль вверху.",
-            lang_modal_continue: "ПРОДОЛЖИТЬ",
-            lang_modal_star_hint: "Проект одного разработчика • Поддержите нас звездой на GitHub!",
+            lang_modal_title: "Выберите язык",
+            lang_modal_sub: "Выберите язык интерфейса. Вы всегда можете изменить его в профиле в правом верхнем углу.",
+            lang_modal_continue: "Продолжить",
+            lang_modal_star_hint: "Проект одного разработчика • Сделано с душой",
+
+            star_modal_badge: "OG SUPPORTER • ПЕРВЫЕ 100 ЗВЁЗД",
+            star_modal_title: "Поставьте звезду на GitHub",
+            star_modal_desc: "DQS — это бесплатный проект одного разработчика, который очень сложно постоянно поддерживать. Ваша звезда на GitHub — лучшая поддержка!",
+            star_modal_og_note: "Первые 100 человек, поставивших звезду, автоматически добавляются с их @ником во все README как OG Supporters!",
+            star_modal_btn: "Поставить звезду на GitHub",
+            star_modal_dont_ask: "Больше не спрашивать",
+            star_modal_later: "Позже",
 
             season_auto: "Авто (Календарь)",
             season_winter: "Зимний Снег",

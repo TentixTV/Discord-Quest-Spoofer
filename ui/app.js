@@ -596,49 +596,59 @@ const DQS = {
         }
     },
 
-    // --- Startup Splash Screen Animation (Atmospheric Cinema Transition) ---
+    // --- Ultra-Minimalist Outline-Fill Startup Splash (Slow -> Fast -> Very Slow) ---
     runStartupSplash() {
         const splash = document.getElementById('dqs-startup-splash');
-        const bar = document.getElementById('splash-progress-bar');
-        const status = document.getElementById('splash-status-text');
-        const subTelemetry = document.getElementById('splash-sub-telemetry');
+        const outlineRect = document.getElementById('splash-outline-rect');
+        const frame = document.getElementById('minimal-logo-frame');
         const root = document.getElementById('app-root');
-        if (!splash || !bar || !status) return;
+        if (!splash) return;
 
-        // Snappy, silky-smooth 2.2s cinematic boot
-        const totalDuration = 2200;
-        let elapsed = 0;
-        const intervalMs = 40;
-
-        // Play cinema-grade atmospheric ambient
+        const totalDuration = 2400; // 2.4s smooth organic trace
         this.playStartupAmbient(totalDuration / 1000);
 
-        const stages = [
-            { pct: 15, title: 'INITIALISIERE QUANTUM ENGINE v7.0.000...', sub: '[NATIVE RUST CORE] • [WIN32 STEALTH CLOAK]' },
-            { pct: 36, title: 'SYNCHRONISIERE DISCORD V9/V10 EMULATION...', sub: '[ANDROID 14 EMULATOR] • [DISCORD KERNEL]' },
-            { pct: 58, title: 'LADE 24.323 DETECTABLE GAMES & COVER...', sub: '[SUB-MS CACHE SYNC] • [STEAM & DISCORD ASSETS]' },
-            { pct: 78, title: 'AKTIVIERE NATIVE IPC RUST PIPES...', sub: '[NAMED-PIPE HANDSHAKE] • [LATENCY: 0.08ms]' },
-            { pct: 92, title: 'VERIFIZIERE TOKEN-SCHUTZ & INTEGRITÄT...', sub: '[SECURITY] • [ZERO-LEAK RUNTIME VERIFIED]' },
-            { pct: 100, title: 'WILLKOMMEN BEI DQS v7.0.000 — BEREIT!', sub: '[QUANTUM CORE ACTIVE]' }
-        ];
+        let pathLen = 450;
+        if (outlineRect && typeof outlineRect.getTotalLength === 'function') {
+            try { pathLen = outlineRect.getTotalLength(); } catch (_) {}
+            outlineRect.style.strokeDasharray = `${pathLen}`;
+            outlineRect.style.strokeDashoffset = `${pathLen}`;
+        }
 
-        const timer = setInterval(() => {
-            elapsed += intervalMs;
-            const progressRatio = Math.min(1.0, elapsed / totalDuration);
-            const easedRatio = 1 - Math.pow(1 - progressRatio, 3);
-            const currentPct = Math.min(100, Math.round(easedRatio * 100));
+        // Custom Easing: Slow start (0..0.24) -> Fast burst (0.24..0.56) -> Very slow glide to 100% (0.56..1.0)
+        function slowFastVerySlow(t) {
+            if (t <= 0) return 0;
+            if (t >= 1) return 1;
+            if (t < 0.24) {
+                const u = t / 0.24;
+                return 0.14 * (u * u * u);
+            } else if (t < 0.56) {
+                const u = (t - 0.24) / 0.32;
+                // Smooth steep ramp from 0.14 -> 0.85
+                const s = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+                return 0.14 + 0.71 * s;
+            } else {
+                const u = (t - 0.56) / 0.44;
+                // Very slow quartic ease-out from 0.85 -> 1.00
+                const slowOut = 1 - Math.pow(1 - u, 4);
+                return 0.85 + 0.15 * slowOut;
+            }
+        }
 
-            if (bar) bar.style.width = `${currentPct}%`;
+        const startTime = performance.now();
+        const step = (now) => {
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / totalDuration);
+            const eased = slowFastVerySlow(t);
 
-            const currentStage = stages.find(s => currentPct <= s.pct) || stages[stages.length - 1];
-            if (status) status.innerText = currentStage.title;
-            if (subTelemetry) subTelemetry.innerText = currentStage.sub;
+            if (outlineRect) {
+                outlineRect.style.strokeDashoffset = `${pathLen * (1 - eased)}`;
+            }
 
-            if (elapsed >= totalDuration) {
-                clearInterval(timer);
-                if (bar) bar.style.width = '100%';
-                if (status) status.innerText = 'WILLKOMMEN BEI DQS v8.0.000 — BEREIT!';
-                if (subTelemetry) subTelemetry.innerText = '[QUANTUM CORE ACTIVE]';
+            if (t < 1) {
+                requestAnimationFrame(step);
+            } else {
+                if (outlineRect) outlineRect.style.strokeDashoffset = '0';
+                if (frame) frame.classList.add('outline-complete');
 
                 setTimeout(() => {
                     this.playTransitionCrescendo();
@@ -648,15 +658,27 @@ const DQS = {
                         if (splash && splash.parentNode) {
                             splash.parentNode.removeChild(splash);
                         }
-                        // First-Launch Language Onboarding Picker!
+                        // 1st Start: Language Picker -> then Star Modal
                         if (window.DQS_I18N && window.DQS_I18N.needsFirstLaunchPicker) {
                             const lm = document.getElementById('first-launch-lang-modal');
                             if (lm) lm.classList.remove('hidden');
+                        } else {
+                            this.maybeShowStartupStarModal();
                         }
-                    }, 850);
-                }, 120);
+                    }, 620);
+                }, 240);
             }
-        }, intervalMs);
+        };
+
+        requestAnimationFrame(step);
+    },
+
+    maybeShowStartupStarModal() {
+        try {
+            if (localStorage.getItem('dqs_star_dont_ask') === 'true') return;
+        } catch (_) {}
+        const sm = document.getElementById('startup-star-modal');
+        if (sm) sm.classList.remove('hidden');
     },
 
     // --- Notification Ping Badges (First-Launch & Changelogs) ---
@@ -665,7 +687,7 @@ const DQS = {
         const brandTrigger = document.getElementById('app-logo-trigger');
         const profilePing = document.getElementById('profile-changelog-ping-dot');
         const btnChangelogPing = document.getElementById('btn-changelog-ping-dot');
-        const currentVersion = '8.0.000';
+        const currentVersion = '8.0.100';
 
         // 1. First-Launch Yellow Ping Dot on Top-Left App Icon (ALWAYS after install / first launch)
         const hasSeenFirstLaunch = localStorage.getItem('dqs_first_launch_seen');
@@ -699,7 +721,7 @@ const DQS = {
         const btnChangelogPing = document.getElementById('btn-changelog-ping-dot');
         if (profilePing) profilePing.classList.add('hidden');
         if (btnChangelogPing) btnChangelogPing.classList.add('hidden');
-        localStorage.setItem('dqs_read_changelog_ver', '8.0.000');
+        localStorage.setItem('dqs_read_changelog_ver', '8.0.100');
 
         [profilePing, btnChangelogPing].forEach(el => {
             if (el) {
@@ -2765,8 +2787,31 @@ const DQS = {
             btnContinue.addEventListener('click', () => {
                 if (window.DQS_I18N) window.DQS_I18N.setLanguage(chosenOnboardLang, true);
                 if (onboardModal) onboardModal.classList.add('hidden');
+                // Right after 1st-time language selection, show the OG Supporter Star prompt!
+                setTimeout(() => this.maybeShowStartupStarModal(), 220);
             });
         }
+
+        // Startup Star Modal (OG Supporter) Wiring
+        const starModal = document.getElementById('startup-star-modal');
+        const chkDontAsk = document.getElementById('chk-star-dont-ask');
+        const btnStarIcon = document.getElementById('btn-star-modal-icon');
+        const btnStarOpen = document.getElementById('btn-star-modal-open');
+        const btnStarLater = document.getElementById('btn-star-modal-later');
+
+        const persistDontAskAndClose = () => {
+            if (chkDontAsk && chkDontAsk.checked) {
+                try { localStorage.setItem('dqs_star_dont_ask', 'true'); } catch (_) {}
+            }
+            if (starModal) starModal.classList.add('hidden');
+        };
+        const openRepoAndStar = () => {
+            window.pywebview?.api?.open_url('https://github.com/TentixTV/Discord-Quest-Spoofer');
+            persistDontAskAndClose();
+        };
+        if (btnStarIcon) btnStarIcon.addEventListener('click', openRepoAndStar);
+        if (btnStarOpen) btnStarOpen.addEventListener('click', openRepoAndStar);
+        if (btnStarLater) btnStarLater.addEventListener('click', persistDontAskAndClose);
 
         // Seasonal Theme Switcher in Profile Popout
         const seasonSelect = document.getElementById('profile-season-select');
@@ -3001,7 +3046,7 @@ const DQS = {
             this._latestReleaseUrl = res.html_url || 'https://github.com/TentixTV/Discord-Quest-Spoofer/releases';
             this._latestVersionTag = res.latest_version || '';
 
-            if (statCur) statCur.innerText = res.current_version || 'V8.0.000';
+            if (statCur) statCur.innerText = res.current_version || 'V8.0.100';
             if (statLatest) statLatest.innerText = res.latest_version || res.current_version;
             if (tagLatestSource) tagLatestSource.innerText = 'GitHub Live API';
 
@@ -3253,6 +3298,25 @@ const DQS = {
 
     // --- Simulator & Auto-Presets ---
     setupSimulator() {
+        const syncPreviewFromInputs = () => {
+            const title = document.getElementById('sim-input-title')?.value?.trim() || 'Spiel-Simulation';
+            const exe = document.getElementById('sim-input-exe')?.value?.trim() || 'Game.exe';
+            const appId = document.getElementById('sim-input-appid')?.value?.trim() || '';
+            const matched = this.presets.find(p => String(p.app_id) === String(appId));
+            this.updateSimulatorPreview({
+                title,
+                exe,
+                app_id: appId,
+                game_cover_url: matched?.game_cover_url,
+                game_icon_url: matched?.game_icon_url,
+                verified: Boolean(matched)
+            });
+        };
+        ['sim-input-title', 'sim-input-exe', 'sim-input-appid'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', syncPreviewFromInputs);
+        });
+
         const presetSelect = document.getElementById('sim-preset-select');
         if (presetSelect) {
             presetSelect.addEventListener('change', (e) => {
@@ -3485,7 +3549,15 @@ const DQS = {
         }
 
         if (this.presets.length > 0) {
-            this.updateSimulatorPreview(this.presets[0]);
+            const first = this.presets[0];
+            if (select) select.value = first.app_id;
+            const inpTitle = document.getElementById('sim-input-title');
+            const inpExe = document.getElementById('sim-input-exe');
+            const inpAppId = document.getElementById('sim-input-appid');
+            if (inpTitle) inpTitle.value = first.title || first.name || '';
+            if (inpExe) inpExe.value = first.exe || '';
+            if (inpAppId) inpAppId.value = first.app_id || '';
+            this.updateSimulatorPreview(first);
         }
     },
 
@@ -3529,6 +3601,14 @@ const DQS = {
         if (matched && document.getElementById('sim-preset-select')) {
             document.getElementById('sim-preset-select').value = matched.app_id;
         }
+        this.updateSimulatorPreview({
+            title: finalTitle,
+            exe: finalExe,
+            app_id: finalAppId,
+            game_cover_url: matched?.game_cover_url,
+            game_icon_url: matched?.game_icon_url,
+            verified: true
+        });
         document.getElementById('sim-input-title').value = finalTitle;
         document.getElementById('sim-input-exe').value = finalExe || (gameTitle ? gameTitle.toLowerCase().replace(/[^a-z0-9]/g, '_') + '.exe' : 'Game.exe');
         document.getElementById('sim-input-appid').value = finalAppId;

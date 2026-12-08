@@ -11,57 +11,28 @@
     <script src="seasons.js"></script>
 </head>
 <body class="dark-theme">
-    <!-- Next-Gen Holographic Quantum Core Startup Screen v8.0.000 -->
-    <div id="dqs-startup-splash" class="startup-splash-overlay">
-        <!-- Ambient Deep Space Stardust & Glow -->
-        <div class="splash-stardust-field"></div>
-        <div class="splash-ambient-glow-core"></div>
-        <div class="splash-perspective-grid-floor"></div>
-
-        <div class="splash-center-stage">
-            <!-- Holographic Quantum Aperture Container -->
-            <div class="splash-quantum-viewport">
-                <!-- Precision Outer Tachometer Ring -->
-                <div class="splash-holo-ring splash-holo-ring-outer">
-                    <span class="holo-node holo-node-1"></span>
-                    <span class="holo-node holo-node-2"></span>
-                    <span class="holo-node holo-node-3"></span>
-                    <span class="holo-node holo-node-4"></span>
-                </div>
-
-                <!-- Mid Energetic Counter-Rotating Ring -->
-                <div class="splash-holo-ring splash-holo-ring-mid"></div>
-
-                <!-- 360-Degree Radar Light Sweep -->
-                <div class="splash-holo-radar-sweep"></div>
-
-                <!-- Inner Precision Ring -->
-                <div class="splash-holo-ring splash-holo-ring-inner"></div>
-
-                <!-- Center Floating 3D Emblem Anchor -->
-                <div class="splash-icon-3d-anchor">
-                    <div class="splash-singularity-core"></div>
-                    <img src="DQS.png" alt="DQS" class="splash-app-icon" onerror="this.src='../DQS.png'">
-                    <div class="splash-logo-sheen"></div>
-                </div>
+    <!-- Ultra-Minimalist Outline-Fill Startup Screen v8.0.100 -->
+    <div id="dqs-startup-splash" class="startup-splash-overlay minimal-splash">
+        <div class="minimal-splash-stage">
+            <div class="minimal-logo-frame" id="minimal-logo-frame">
+                <svg class="minimal-outline-svg" viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="splashOutlineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="50%" stop-color="#818cf8"/>
+                            <stop offset="100%" stop-color="#ffffff"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Subtle dark track outline -->
+                    <rect class="outline-track" x="4" y="4" width="124" height="124" rx="28" stroke="rgba(255,255,255,0.08)" stroke-width="2.5"/>
+                    <!-- Animated filling outline -->
+                    <rect id="splash-outline-rect" class="outline-fill" x="4" y="4" width="124" height="124" rx="28" stroke="url(#splashOutlineGrad)" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <img src="DQS.png" alt="DQS" class="minimal-splash-logo" onerror="this.src='../DQS.png'">
             </div>
-
-            <!-- Sleek Holographic Branding Header -->
-            <div class="splash-brand-header">
-                <span class="splash-brand-title">DQS</span>
-                <span class="splash-brand-sep">•</span>
-                <span class="splash-brand-sub">QUANTUM CORE</span>
-                <span class="splash-version-tag">v8.0.000</span>
-            </div>
-
-            <div class="splash-status-wrapper">
-                <div class="splash-progress-track">
-                    <div class="splash-progress-bar" id="splash-progress-bar">
-                        <span class="splash-progress-spark"></span>
-                    </div>
-                </div>
-                <div class="splash-status-label" id="splash-status-text" data-i18n="splash_init">INITIALISIERE QUANTUM ENGINE v8.0.000...</div>
-                <div class="splash-sub-telemetry" id="splash-sub-telemetry">[NATIVE RUST CORE] • [ANDROID 14 CLIENT] • [24,323 GAMES]</div>
+            <div class="minimal-splash-wordmark">
+                <span class="minimal-brand">DQS</span>
+                <span class="minimal-ver">v8.0.100</span>
             </div>
         </div>
     </div>
@@ -86,7 +57,6 @@
                 <div class="brand-row1">
                     <span class="brand-title">DQS</span>
                     <span class="admin-pill"><span class="pulsing-dot"></span><span id="ico-shield"></span><span data-i18n="admin_active">ADMIN AKTIV</span></span>
-                    <span class="season-header-pill" id="season-header-pill" title="Seasonal Theme">❄️ WINTER</span>
                 </div>
                 <div class="brand-subtitle">DISCORD QUEST SPOOFER</div>
             </div>
@@ -104,6 +74,7 @@
                 <button class="nav-tab videos-tab" data-tab="videos" id="nav-tab-videos">
                     <span class="tab-icon-wrap" id="ico-nav-videos"></span>
                     <span class="tab-label" data-i18n="nav_videos">VIDEOS & TRAILER</span>
+                    <span class="tab-alpha-pill" data-i18n="videos_alpha_badge">ALPHA</span>
                     <div class="tab-video-stream-wave"></div>
                 </button>
                 <button class="nav-tab simulator-tab" data-tab="simulator" id="nav-tab-simulator">
@@ -321,17 +292,33 @@
             </div>
         </section>
 
-        <!-- 2. TAB: VIDEOS & TRAILER -->
+        <!-- 2. TAB: VIDEOS & TRAILER (ALPHA) -->
         <section id="tab-videos" class="tab-view">
             <div class="view-toolbar">
                 <div class="toolbar-title">
-                    <h2><span id="ico-hdr-videos"></span> <span data-i18n="videos_heading">OFFIZIELLE QUEST-VIDEOS & TRAILER</span></h2>
+                    <h2>
+                        <span id="ico-hdr-videos"></span>
+                        <span data-i18n="videos_heading">OFFIZIELLE QUEST-VIDEOS & TRAILER</span>
+                        <span class="videos-alpha-header-tag" data-i18n="videos_alpha_badge">ALPHA</span>
+                    </h2>
                     <span class="toolbar-desc" data-i18n="videos_desc">Direkte 720p HD MP4 Wiedergabe mit Live-Discord-Fortschritt oder 1-Klick Express-Abschluss.</span>
                 </div>
                 <div class="toolbar-actions">
                     <button class="btn btn-cyan btn-glow" id="btn-auto-watch-all-videos">
                         ⚡ <span data-i18n="videos_watch_all_btn">ALLE VIDEOS AUTO-ANSCHAUEN</span>
                     </button>
+                </div>
+            </div>
+
+            <!-- ALPHA Disclaimer Banner -->
+            <div class="videos-alpha-banner">
+                <div class="alpha-banner-icon">⚠️</div>
+                <div class="alpha-banner-body">
+                    <div class="alpha-banner-title-row">
+                        <span class="alpha-pill-solid" data-i18n="videos_alpha_badge">ALPHA</span>
+                        <strong data-i18n="videos_alpha_title">ALPHA-FUNKTION — NOCH NICHT VOLLSTÄNDIG</strong>
+                    </div>
+                    <p data-i18n="videos_alpha_desc">Dieses Video-Feature befindet sich noch in der ALPHA-Phase und funktioniert noch nicht bei allen Discord-Quests vollständig. Nutze für 100% zuverlässige Abschlüsse den Quests-Tab.</p>
                 </div>
             </div>
 
@@ -829,41 +816,93 @@
         </div>
     </div>
 
-    <!-- First-Launch Language Onboarding Modal -->
+    <!-- First-Launch Language Onboarding Modal (Minimalist Ultra-Glass v8.0.100) -->
     <div id="first-launch-lang-modal" class="modal-overlay hidden">
-        <div class="modal-box lang-onboarding-box">
-            <div class="lang-onboarding-glow"></div>
-            <div class="lang-onboarding-header">
-                <img src="DQS.png" alt="DQS" class="lang-onboarding-logo" onerror="this.src='../DQS.png'">
-                <h2 class="lang-onboarding-title" data-i18n="lang_modal_title">WELCOME TO DQS v8.0.000</h2>
-                <p class="lang-onboarding-sub" data-i18n="lang_modal_sub">Choose your preferred language to get started. You can change this anytime by clicking your profile.</p>
+        <div class="modal-box lang-onboarding-v2">
+            <div class="lang-v2-ambient"></div>
+            <div class="lang-v2-header">
+                <div class="lang-v2-logo-wrap">
+                    <img src="DQS.png" alt="DQS" class="lang-v2-logo" onerror="this.src='../DQS.png'">
+                </div>
+                <span class="lang-v2-eyebrow">DQS • v8.0.100</span>
+                <h2 class="lang-v2-title" data-i18n="lang_modal_title">Choose your language</h2>
+                <p class="lang-v2-sub" data-i18n="lang_modal_sub">Select your preferred interface language. You can change it anytime from your profile.</p>
             </div>
-            <div class="lang-onboarding-grid" id="onboarding-lang-grid">
-                <button type="button" class="lang-onboard-card" data-onboard-lang="en">
-                    <span class="lang-flag">🇺🇸</span>
-                    <span class="lang-title">English</span>
-                    <span class="lang-native-sub">Main / International</span>
+            <div class="lang-v2-grid" id="onboarding-lang-grid">
+                <button type="button" class="lang-v2-card" data-onboard-lang="en">
+                    <div class="lang-v2-card-top">
+                        <span class="lang-v2-code">EN</span>
+                        <span class="lang-v2-check">✓</span>
+                    </div>
+                    <span class="lang-v2-name">English</span>
+                    <span class="lang-v2-meta">International • Main</span>
                 </button>
-                <button type="button" class="lang-onboard-card" data-onboard-lang="de">
-                    <span class="lang-flag">🇩🇪</span>
-                    <span class="lang-title">Deutsch</span>
-                    <span class="lang-native-sub">German</span>
+                <button type="button" class="lang-v2-card" data-onboard-lang="de">
+                    <div class="lang-v2-card-top">
+                        <span class="lang-v2-code">DE</span>
+                        <span class="lang-v2-check">✓</span>
+                    </div>
+                    <span class="lang-v2-name">Deutsch</span>
+                    <span class="lang-v2-meta">German</span>
                 </button>
-                <button type="button" class="lang-onboard-card" data-onboard-lang="es">
-                    <span class="lang-flag">🇪🇸</span>
-                    <span class="lang-title">Español</span>
-                    <span class="lang-native-sub">Spanish</span>
+                <button type="button" class="lang-v2-card" data-onboard-lang="es">
+                    <div class="lang-v2-card-top">
+                        <span class="lang-v2-code">ES</span>
+                        <span class="lang-v2-check">✓</span>
+                    </div>
+                    <span class="lang-v2-name">Español</span>
+                    <span class="lang-v2-meta">Spanish</span>
                 </button>
-                <button type="button" class="lang-onboard-card" data-onboard-lang="ru">
-                    <span class="lang-flag">🇷🇺</span>
-                    <span class="lang-title">Русский</span>
-                    <span class="lang-native-sub">Russian</span>
+                <button type="button" class="lang-v2-card" data-onboard-lang="ru">
+                    <div class="lang-v2-card-top">
+                        <span class="lang-v2-code">RU</span>
+                        <span class="lang-v2-check">✓</span>
+                    </div>
+                    <span class="lang-v2-name">Русский</span>
+                    <span class="lang-v2-meta">Russian</span>
                 </button>
             </div>
-            <div class="lang-onboarding-footer">
-                <span class="lang-star-hint" data-i18n="lang_modal_star_hint">Solo-developer project • Please consider starring us on GitHub!</span>
-                <button type="button" class="btn btn-emerald btn-lg" id="btn-onboard-continue" data-i18n="lang_modal_continue">CONTINUE</button>
+            <div class="lang-v2-footer">
+                <button type="button" class="btn-lang-v2-continue" id="btn-onboard-continue">
+                    <span data-i18n="lang_modal_continue">Continue</span>
+                    <span class="btn-arrow">→</span>
+                </button>
             </div>
+        </div>
+    </div>
+
+    <!-- Startup GitHub Star & OG Supporter Modal -->
+    <div id="startup-star-modal" class="modal-overlay hidden">
+        <div class="modal-box star-modal-v2">
+            <div class="star-v2-ambient"></div>
+            <div class="star-v2-badge" data-i18n="star_modal_badge">OG SUPPORTER • FIRST 100 STARS</div>
+
+            <button type="button" class="star-v2-hero-btn" id="btn-star-modal-icon" title="Star on GitHub">
+                <svg class="star-v2-svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span class="star-v2-ring"></span>
+            </button>
+
+            <h2 class="star-v2-title" data-i18n="star_modal_title">Leave a Star on GitHub</h2>
+            <p class="star-v2-desc" data-i18n="star_modal_desc">DQS is a 100% free one-man project and takes huge effort to keep up-to-date with Discord. A quick Star on GitHub supports me massively!</p>
+
+            <div class="star-v2-og-box">
+                <span class="og-crown">🏆</span>
+                <span data-i18n="star_modal_og_note">Every stargazer among the first 100 is automatically honored with their @username in all READMEs as an OG Supporter!</span>
+            </div>
+
+            <div class="star-v2-actions">
+                <button type="button" class="btn-star-v2-cta" id="btn-star-modal-open">
+                    ⭐ <span data-i18n="star_modal_btn">Star on GitHub</span>
+                </button>
+                <button type="button" class="btn-star-v2-later" id="btn-star-modal-later" data-i18n="star_modal_later">Maybe later</button>
+            </div>
+
+            <label class="star-v2-dont-ask">
+                <input type="checkbox" id="chk-star-dont-ask">
+                <span data-i18n="star_modal_dont_ask">Do not ask again</span>
+            </label>
         </div>
     </div>
 
