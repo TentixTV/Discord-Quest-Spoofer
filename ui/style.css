@@ -6901,3 +6901,350 @@ body {
 
 
 
+
+
+/* =========================================================================
+   DQS V8.0.000 — SEASONAL THEMES, 4-LANGUAGE ONBOARDING, GREYED OLD QUESTS,
+   TOP-CENTER UPDATE BANNER & PREMIUM HOVER MICRO-INTERACTIONS
+   ========================================================================= */
+
+/* --- Season Header Pill --- */
+.season-header-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: #bae6fd;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.18);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+body[data-season="christmas"] .season-header-pill {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(250, 204, 21, 0.48);
+    color: #fef08a;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.25);
+}
+body[data-season="newyear"] .season-header-pill {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(253, 224, 71, 0.55);
+    color: #fde047;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.28);
+}
+body[data-season="spring"] .season-header-pill {
+    background: rgba(244, 114, 182, 0.16);
+    border-color: rgba(249, 168, 212, 0.45);
+    color: #fbcfe8;
+}
+body[data-season="summer"] .season-header-pill {
+    background: rgba(251, 191, 36, 0.16);
+    border-color: rgba(251, 191, 36, 0.48);
+    color: #fde68a;
+}
+body[data-season="autumn"] .season-header-pill {
+    background: rgba(234, 88, 12, 0.18);
+    border-color: rgba(251, 146, 60, 0.48);
+    color: #fed7aa;
+}
+body[data-season="halloween"] .season-header-pill {
+    background: rgba(147, 51, 234, 0.22);
+    border-color: rgba(249, 115, 22, 0.55);
+    color: #fdba74;
+}
+
+/* --- Subtle Seasonal Titlebar Accent --- */
+body[data-season="winter"] #app-titlebar { border-bottom-color: rgba(125, 211, 252, 0.22); }
+body[data-season="christmas"] #app-titlebar { border-bottom-color: rgba(250, 204, 21, 0.26); }
+body[data-season="newyear"] #app-titlebar { border-bottom-color: rgba(253, 224, 71, 0.28); }
+body[data-season="spring"] #app-titlebar { border-bottom-color: rgba(249, 168, 212, 0.22); }
+body[data-season="summer"] #app-titlebar { border-bottom-color: rgba(251, 191, 36, 0.24); }
+body[data-season="autumn"] #app-titlebar { border-bottom-color: rgba(251, 146, 60, 0.24); }
+body[data-season="halloween"] #app-titlebar { border-bottom-color: rgba(168, 85, 247, 0.30); }
+
+/* --- Top-Center Floating Update Notification Banner --- */
+.update-toast-banner.update-banner-top-center {
+    position: fixed !important;
+    top: 66px !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translateX(-50%) !important;
+    z-index: 9990 !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-width: 460px;
+    max-width: 720px;
+    padding: 11px 18px;
+    border-radius: 14px;
+    background: rgba(15, 20, 34, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.22);
+    animation: updateBannerSlideDown 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.update-toast-banner.update-banner-top-center.hidden {
+    display: none !important;
+}
+.btn-toast-x {
+    padding: 5px 9px !important;
+    min-width: 30px;
+}
+@keyframes updateBannerSlideDown {
+    from { opacity: 0; transform: translate(-50%, -18px) scale(0.96); }
+    to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* --- Completed & Archived (Old) Quests Grey Styling at Bottom --- */
+.quests-old-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0 12px 0;
+    padding: 0 6px;
+}
+.quests-old-divider .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.28), transparent);
+}
+.quests-old-divider .divider-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.quest-card.quest-completed,
+.quest-card.quest-archived {
+    background: rgba(24, 27, 36, 0.62) !important;
+    border-color: rgba(100, 116, 139, 0.24) !important;
+    opacity: 0.72;
+    filter: saturate(0.25);
+    transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease, border-color 0.25s ease !important;
+}
+.quest-card.quest-completed .quest-tile-img,
+.quest-card.quest-archived .quest-tile-img {
+    filter: grayscale(85%) brightness(0.78);
+    transition: filter 0.28s ease;
+}
+.quest-card.quest-completed:hover,
+.quest-card.quest-archived:hover {
+    opacity: 0.92;
+    filter: saturate(0.55);
+    border-color: rgba(148, 163, 184, 0.42) !important;
+}
+.quest-card.quest-completed:hover .quest-tile-img,
+.quest-card.quest-archived:hover .quest-tile-img {
+    filter: grayscale(40%) brightness(0.92);
+}
+.badge-tag.archived-badge {
+    background: rgba(100, 116, 139, 0.22);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #cbd5e1;
+}
+
+/* --- Profile Popout: Language Switcher & Seasonal Theme Selector --- */
+.profile-lang-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+.lang-chip-btn {
+    padding: 7px 6px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.lang-chip-btn:hover {
+    background: rgba(88, 101, 242, 0.22);
+    border-color: rgba(129, 140, 248, 0.55);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+.lang-chip-btn.active {
+    background: linear-gradient(135deg, rgba(88, 101, 242, 0.42), rgba(56, 189, 248, 0.28));
+    border-color: #6366f1;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.35);
+}
+
+.profile-season-select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.profile-season-select:hover,
+.profile-season-select:focus {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+}
+
+/* --- Gold Star on GitHub Support Button --- */
+.btn-gold-star {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(234, 179, 8, 0.16));
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    color: #fef08a;
+    font-weight: 800;
+    transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-gold-star:hover {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.42), rgba(234, 179, 8, 0.30));
+    border-color: #fde047;
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.4);
+    transform: translateY(-2px);
+}
+
+/* --- First-Launch Language Onboarding Modal --- */
+.lang-onboarding-box {
+    position: relative;
+    width: 540px;
+    max-width: 92vw;
+    padding: 28px 28px 24px 28px;
+    border-radius: 20px;
+    background: rgba(13, 17, 29, 0.96);
+    border: 1px solid rgba(99, 102, 241, 0.42);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), 0 0 40px rgba(88, 101, 242, 0.2);
+    overflow: hidden;
+    text-align: center;
+}
+.lang-onboarding-glow {
+    position: absolute;
+    top: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 340px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(88, 101, 242, 0.35), rgba(56, 189, 248, 0.12), transparent 70%);
+    pointer-events: none;
+}
+.lang-onboarding-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    margin: 0 auto 12px auto;
+    box-shadow: 0 0 24px rgba(88, 101, 242, 0.45);
+}
+.lang-onboarding-title {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+.lang-onboarding-sub {
+    font-size: 12.5px;
+    color: #94a3b8;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+.lang-onboarding-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+.lang-onboard-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 16px 12px;
+    border-radius: 14px;
+    background: rgba(20, 26, 44, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lang-onboard-card:hover {
+    transform: translateY(-3px);
+    background: rgba(30, 41, 68, 0.9);
+    border-color: rgba(99, 102, 241, 0.55);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.lang-onboard-card.active {
+    background: linear-gradient(135deg, rgba(88, 101, 242, 0.32), rgba(56, 189, 248, 0.2));
+    border-color: #38bdf8;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.32);
+    transform: translateY(-2px);
+}
+.lang-onboard-card .lang-flag {
+    font-size: 26px;
+    line-height: 1;
+}
+.lang-onboard-card .lang-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffffff;
+}
+.lang-onboard-card .lang-native-sub {
+    font-size: 11px;
+    color: #94a3b8;
+}
+.lang-onboarding-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.lang-star-hint {
+    font-size: 11.5px;
+    color: #fde047;
+    font-weight: 600;
+}
+
+/* --- Enhanced Global Hover Polish (v8.0.000) --- */
+.quest-card:not(.quest-completed):hover {
+    border-color: rgba(99, 102, 241, 0.55) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 22px rgba(88, 101, 242, 0.18) !important;
+}
+.btn {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease !important;
+}
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+.btn:active:not(:disabled) {
+    transform: translateY(0px) scale(0.98);
+}
+.filter-pill {
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.filter-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(88, 101, 242, 0.22);
+}
+.user-pill {
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.user-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(88, 101, 242, 0.28);
+}

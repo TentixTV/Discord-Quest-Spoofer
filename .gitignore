@@ -21,3 +21,5 @@ _local_unencrypted_source/
 restore_dev_source.py
 target/
 crates/**/target/
+
+*.docx

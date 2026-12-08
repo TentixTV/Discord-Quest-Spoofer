@@ -7,9 +7,11 @@
     <link rel="stylesheet" href="style.css">
     <script src="assets_data.js"></script>
     <script src="icons.js"></script>
+    <script src="i18n.js"></script>
+    <script src="seasons.js"></script>
 </head>
 <body class="dark-theme">
-    <!-- Next-Gen Holographic Quantum Core Startup Screen v7.0.000 -->
+    <!-- Next-Gen Holographic Quantum Core Startup Screen v8.0.000 -->
     <div id="dqs-startup-splash" class="startup-splash-overlay">
         <!-- Ambient Deep Space Stardust & Glow -->
         <div class="splash-stardust-field"></div>
@@ -49,7 +51,7 @@
                 <span class="splash-brand-title">DQS</span>
                 <span class="splash-brand-sep">•</span>
                 <span class="splash-brand-sub">QUANTUM CORE</span>
-                <span class="splash-version-tag">v7.0.000</span>
+                <span class="splash-version-tag">v8.0.000</span>
             </div>
 
             <div class="splash-status-wrapper">
@@ -58,7 +60,7 @@
                         <span class="splash-progress-spark"></span>
                     </div>
                 </div>
-                <div class="splash-status-label" id="splash-status-text">INITIALISIERE QUANTUM ENGINE v7.0.000...</div>
+                <div class="splash-status-label" id="splash-status-text" data-i18n="splash_init">INITIALISIERE QUANTUM ENGINE v8.0.000...</div>
                 <div class="splash-sub-telemetry" id="splash-sub-telemetry">[NATIVE RUST CORE] • [ANDROID 14 CLIENT] • [24,323 GAMES]</div>
             </div>
         </div>
@@ -83,7 +85,8 @@
             <div class="brand-text">
                 <div class="brand-row1">
                     <span class="brand-title">DQS</span>
-                    <span class="admin-pill"><span class="pulsing-dot"></span><span id="ico-shield"></span>ADMIN AKTIV</span>
+                    <span class="admin-pill"><span class="pulsing-dot"></span><span id="ico-shield"></span><span data-i18n="admin_active">ADMIN AKTIV</span></span>
+                    <span class="season-header-pill" id="season-header-pill" title="Seasonal Theme">❄️ WINTER</span>
                 </div>
                 <div class="brand-subtitle">DISCORD QUEST SPOOFER</div>
             </div>
@@ -94,28 +97,28 @@
             <nav id="nav-tabs" class="no-drag">
                 <button class="nav-tab active quests-tab" data-tab="quests" id="nav-tab-quests">
                     <span class="tab-icon-wrap" id="ico-nav-quests"></span>
-                    <span class="tab-label">QUESTS</span>
+                    <span class="tab-label" data-i18n="nav_quests">QUESTS</span>
                     <span class="tab-badge" id="quests-badge">6</span>
                     <div class="tab-electric-sparks"></div>
                 </button>
                 <button class="nav-tab videos-tab" data-tab="videos" id="nav-tab-videos">
                     <span class="tab-icon-wrap" id="ico-nav-videos"></span>
-                    <span class="tab-label">VIDEOS & TRAILER</span>
+                    <span class="tab-label" data-i18n="nav_videos">VIDEOS & TRAILER</span>
                     <div class="tab-video-stream-wave"></div>
                 </button>
                 <button class="nav-tab simulator-tab" data-tab="simulator" id="nav-tab-simulator">
                     <span class="tab-icon-wrap" id="ico-nav-simulator"></span>
-                    <span class="tab-label">SPIELE-SIMULATOR</span>
+                    <span class="tab-label" data-i18n="nav_simulator">SPIELE-SIMULATOR</span>
                     <div class="tab-sim-matrix-glow"></div>
                 </button>
                 <button class="nav-tab console-tab" data-tab="console" id="nav-tab-console">
                     <span class="tab-icon-wrap" id="ico-nav-console"></span>
-                    <span class="tab-label">DISCORD-CONSOLE</span>
+                    <span class="tab-label" data-i18n="nav_console">DISCORD-CONSOLE</span>
                     <div class="tab-console-hacker-scan"></div>
                 </button>
                 <button class="nav-tab logs-tab" data-tab="logs" id="nav-tab-logs">
                     <span class="tab-icon-wrap" id="ico-nav-logs"></span>
-                    <span class="tab-label">LIVE-LOGS</span>
+                    <span class="tab-label" data-i18n="nav_logs">LIVE-LOGS</span>
                     <div class="tab-logs-quantum-warp"></div>
                 </button>
             </nav>
@@ -190,8 +193,8 @@
         <section id="tab-quests" class="tab-view active">
             <div class="view-toolbar">
                 <div class="toolbar-title">
-                    <h2><span id="ico-hdr-quests"></span> AKTIVE QUESTS & BELOHNUNGEN</h2>
-                    <span class="toolbar-desc">Wähle ein Spiel zum sofortigen Simulieren oder nutze den Express-Abschluss.</span>
+                    <h2><span id="ico-hdr-quests"></span> <span data-i18n="quests_heading">AKTIVE QUESTS & BELOHNUNGEN</span></h2>
+                    <span class="toolbar-desc" data-i18n="quests_desc">Wähle ein Spiel zum sofortigen Simulieren oder nutze den Express-Abschluss.</span>
                 </div>
                 <div class="toolbar-actions">
                     <!-- Prominent Live Discord Orbs Widget in Quests Toolbar -->
@@ -201,17 +204,17 @@
                             <span class="quests-orbs-value" id="quests-orbs-count">0</span>
                             <span class="quests-orbs-unit">ORBS</span>
                             <span class="quests-orbs-sep">•</span>
-                            <span class="quests-orbs-label">LIVE IN DISCORD</span>
+                            <span class="quests-orbs-label" data-i18n="orbs_live_label">LIVE IN DISCORD</span>
                         </div>
                     </div>
                     <button class="btn btn-secondary" id="btn-refresh-quests">
-                        <span id="ico-btn-refresh"></span> AKTUALISIEREN
+                        <span id="ico-btn-refresh"></span> <span data-i18n="btn_refresh">AKTUALISIEREN</span>
                     </button>
                     <button class="btn btn-blurple" id="btn-enroll-all">
-                        <span id="ico-btn-enroll"></span> ALLE ANNEHMEN
+                        <span id="ico-btn-enroll"></span> <span data-i18n="btn_enroll_all">ALLE ANNEHMEN</span>
                     </button>
                     <button class="btn btn-emerald btn-glow" id="btn-toggle-autofarm">
-                        <span id="ico-btn-autofarm"></span> <span id="btn-autofarm-label">ALLE QUESTS ERLEDIGEN</span> <span class="badge-duration" id="btn-autofarm-duration">(ca. 15 Min.)</span>
+                        <span id="ico-btn-autofarm"></span> <span id="btn-autofarm-label" data-i18n="btn_autofarm_all">ALLE QUESTS ERLEDIGEN</span> <span class="badge-duration" id="btn-autofarm-duration">(ca. 15 Min.)</span>
                     </button>
                 </div>
             </div>
@@ -226,11 +229,11 @@
                         </div>
                         <div class="autofarm-text-col">
                             <div class="autofarm-title-row">
-                                <h3 class="autofarm-title">AUTOMATISCHER QUEST-COMPLETER</h3>
-                                <span class="autofarm-status-pill idle" id="autofarm-status-pill">BEREIT</span>
-                                <span class="autofarm-duration-pill" id="autofarm-duration-pill">GESAMTDAUER: <strong id="hero-duration-val">(ca. 15 Min.)</strong></span>
+                                <h3 class="autofarm-title" data-i18n="hero_title">AUTOMATISCHER QUEST-COMPLETER</h3>
+                                <span class="autofarm-status-pill idle" id="autofarm-status-pill" data-i18n="hero_status_idle">BEREIT</span>
+                                <span class="autofarm-duration-pill" id="autofarm-duration-pill"><span data-i18n="hero_total_dur">GESAMTDAUER:</span> <strong id="hero-duration-val">(ca. 15 Min.)</strong></span>
                             </div>
-                            <p class="autofarm-subtitle">
+                            <p class="autofarm-subtitle" data-i18n="hero_subtitle">
                                 Schreibt deinen Account vollautomatisch ein, erledigt alle Videos per Express und simuliert Spiele mit echten Discord-Heartbeats, bis alle Quests abgeschlossen sind.
                             </p>
                             
@@ -242,21 +245,21 @@
                                         <span class="live-quest-task-badge" id="live-quest-task-badge">BEREIT</span>
                                     </div>
                                     <div class="live-tracker-right">
-                                        <span class="live-time-rem">Verbleibend: <strong id="live-rem-val">(ca. 15 Min.)</strong></span>
+                                        <span class="live-time-rem"><span data-i18n="live_remaining">Verbleibend:</span> <strong id="live-rem-val">(ca. 15 Min.)</strong></span>
                                     </div>
                                 </div>
                                 <div class="progress-track hero-track">
                                     <div class="progress-fill hero-fill" id="hero-progress-fill" style="width: 0%"></div>
                                 </div>
                                 <div class="live-tracker-footer" id="live-tracker-footer">
-                                    <span class="auto-switch-hint" id="auto-switch-hint">Automatische Weiterschaltung zur nächsten Quest aktiv</span>
+                                    <span class="auto-switch-hint" id="auto-switch-hint" data-i18n="live_auto_switch">Automatische Weiterschaltung zur nächsten Quest aktiv</span>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="autofarm-right">
                         <button class="btn btn-emerald btn-lg btn-hero-autofarm" id="btn-hero-autofarm">
-                            <span id="ico-hero-play"></span> <span id="hero-btn-label">ALLE QUESTS JETZT STARTEN</span> <span class="hero-btn-duration" id="hero-btn-duration">(ca. 15 Min.)</span>
+                            <span id="ico-hero-play"></span> <span id="hero-btn-label" data-i18n="hero_btn_start">ALLE QUESTS JETZT STARTEN</span> <span class="hero-btn-duration" id="hero-btn-duration">(ca. 15 Min.)</span>
                         </button>
                     </div>
                 </div>
@@ -270,14 +273,14 @@
                 </div>
                 <div class="autonomy-text-wrap">
                     <div class="autonomy-title-row">
-                        <span class="autonomy-title">100% AUTONOME QUEST-ABWICKLUNG AKTIV</span>
-                        <span class="autonomy-badge">ZERO-CLICK SYSTEM</span>
+                        <span class="autonomy-title" data-i18n="autonomy_title">100% AUTONOME QUEST-ABWICKLUNG AKTIV</span>
+                        <span class="autonomy-badge" data-i18n="autonomy_badge">ZERO-CLICK SYSTEM</span>
                     </div>
-                    <span class="autonomy-desc">DQS erledigt Videos per Express, simuliert Games im Hintergrund und wechselt Quests vollkommen autonom durch. Bei Wünschen, Fragen oder Fehlern kannst du direkt Feedback einreichen:</span>
+                    <span class="autonomy-desc" data-i18n="autonomy_desc">DQS erledigt Videos per Express, simuliert Games im Hintergrund und wechselt Quests vollkommen autonom durch. Bei Wünschen, Fragen oder Fehlern kannst du direkt Feedback einreichen:</span>
                 </div>
                 <div class="autonomy-actions">
                     <button class="btn btn-purple-glow btn-sm" id="btn-feedback-issues" title="GitHub Issues öffnen">
-                        <span id="ico-feedback-github"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></span> FEEDBACK / BUG MELDEN
+                        <span id="ico-feedback-github"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></span> <span data-i18n="btn_feedback">FEEDBACK / BUG MELDEN</span>
                     </button>
                 </div>
             </div>
@@ -286,8 +289,8 @@
             <div class="quest-disclaimer-banner card-3d">
                 <div class="disclaimer-shield-wrap" id="ico-disclaimer-shield"></div>
                 <div class="disclaimer-text-wrap">
-                    <span class="disclaimer-title">WICHTIGER HINWEIS ZUR BELOHNUNGS-ABHOLUNG</span>
-                    <span class="disclaimer-desc">DQS schließt Spiel- und Videozeiten zu 100% ab. <strong>Die verdienten Discord Orbs & Belohnungen müssen nach Abschluss immer selbst direkt in der Discord-App im Quests-Tab eingesammelt werden!</strong> DQS ist ein Spoofer und greift nicht unbefugt in dein Inventar ein.</span>
+                    <span class="disclaimer-title" data-i18n="disclaimer_title">WICHTIGER HINWEIS ZUR BELOHNUNGS-ABHOLUNG</span>
+                    <span class="disclaimer-desc" data-i18n-html="disclaimer_desc">DQS schließt Spiel- und Videozeiten zu 100% ab. <strong>Die verdienten Discord Orbs & Belohnungen müssen nach Abschluss immer selbst direkt in der Discord-App im Quests-Tab eingesammelt werden!</strong> DQS ist ein Spoofer und greift nicht unbefugt in dein Inventar ein.</span>
                 </div>
             </div>
 
@@ -295,21 +298,21 @@
             <div class="quests-filter-bar">
                 <div class="filter-pills-group">
                     <button class="filter-pill active" data-filter="all" id="filter-btn-all">
-                        <span class="filter-pill-label">ALLE</span>
+                        <span class="filter-pill-label" data-i18n="filter_all">ALLE</span>
                         <span class="filter-count-badge" id="filter-count-all">0</span>
                     </button>
                     <button class="filter-pill" data-filter="open" id="filter-btn-open">
-                        <span class="filter-pill-label">OFFEN / AKTIV</span>
+                        <span class="filter-pill-label" data-i18n="filter_open">OFFEN / AKTIV</span>
                         <span class="filter-count-badge" id="filter-count-open">0</span>
                     </button>
                     <button class="filter-pill" data-filter="completed" id="filter-btn-completed">
-                        <span class="filter-pill-label">ABGESCHLOSSEN</span>
+                        <span class="filter-pill-label" data-i18n="filter_completed">ABGESCHLOSSEN</span>
                         <span class="filter-count-badge" id="filter-count-completed">0</span>
                     </button>
                 </div>
                 <div class="filter-status-info">
                     <span class="pulsing-dot-cyan"></span>
-                    <span id="filter-status-summary">Lade Quests...</span>
+                    <span id="filter-status-summary" data-i18n="filter_loading">Lade Quests...</span>
                 </div>
             </div>
 
@@ -322,8 +325,13 @@
         <section id="tab-videos" class="tab-view">
             <div class="view-toolbar">
                 <div class="toolbar-title">
-                    <h2><span id="ico-hdr-videos"></span> OFFIZIELLE QUEST-VIDEOS & TRAILER</h2>
-                    <span class="toolbar-desc">720p HD MP4 Discord Streams mit 1-Klick Wiedergabe oder Express-Abschluss.</span>
+                    <h2><span id="ico-hdr-videos"></span> <span data-i18n="videos_heading">OFFIZIELLE QUEST-VIDEOS & TRAILER</span></h2>
+                    <span class="toolbar-desc" data-i18n="videos_desc">Direkte 720p HD MP4 Wiedergabe mit Live-Discord-Fortschritt oder 1-Klick Express-Abschluss.</span>
+                </div>
+                <div class="toolbar-actions">
+                    <button class="btn btn-cyan btn-glow" id="btn-auto-watch-all-videos">
+                        ⚡ <span data-i18n="videos_watch_all_btn">ALLE VIDEOS AUTO-ANSCHAUEN</span>
+                    </button>
                 </div>
             </div>
 
@@ -336,24 +344,24 @@
         <section id="tab-simulator" class="tab-view">
             <div class="view-toolbar">
                 <div class="toolbar-title">
-                    <h2><span id="ico-hdr-sim"></span> HARDWARE-SPRECHENDER SPIELE-SIMULATOR</h2>
-                    <span class="toolbar-desc">Emuliert authentische Win32 Spieleprozesse und meldet Heartbeats an Discord.</span>
+                    <h2><span id="ico-hdr-sim"></span> <span data-i18n="sim_heading">HARDWARE-SPRECHENDER SPIELE-SIMULATOR</span></h2>
+                    <span class="toolbar-desc" data-i18n="sim_desc">Emuliert authentische Win32 Spieleprozesse und meldet Heartbeats an Discord.</span>
                 </div>
             </div>
 
             <div class="simulator-layout">
                 <div class="sim-card card-3d">
                     <div class="sim-card-header">
-                        <span class="sim-card-title">SPIELVORLAGE & KONFIGURATION</span>
-                        <span class="sim-status-badge" id="sim-status-badge">BEREIT</span>
+                        <span class="sim-card-title" data-i18n="sim_template_title">SPIELVORLAGE & KONFIGURATION</span>
+                        <span class="sim-status-badge" id="sim-status-badge" data-i18n="status_ready">BEREIT</span>
                     </div>
 
                     <!-- Live Game Search with instant autocomplete & high-res artwork -->
                     <div class="sim-form-group sim-search-group">
-                        <label>SPIEL DURCHSUCHEN (24.000+ DETECTABLE GAMES)</label>
+                        <label data-i18n="sim_search_label">SPIEL DURCHSUCHEN (24.000+ DETECTABLE GAMES)</label>
                         <div class="sim-search-input-wrap">
                             <span class="sim-search-icon" id="ico-sim-search"></span>
-                            <input type="text" id="sim-search-input" class="sim-input" placeholder="Tippe Spielnamen ein (z. B. Fortnite, Helldivers, Genshin, GTA, Valorant...)" autocomplete="off">
+                            <input type="text" id="sim-search-input" class="sim-input" data-i18n-placeholder="sim_search_placeholder" placeholder="Tippe Spielnamen ein (z. B. Fortnite, Helldivers, Genshin, GTA, Valorant...)" autocomplete="off">
                             <button type="button" class="sim-search-clear-btn hidden" id="btn-sim-search-clear">&times;</button>
                         </div>
                         <div class="sim-search-dropdown hidden" id="sim-search-dropdown">
@@ -452,8 +460,8 @@
         <section id="tab-console" class="tab-view">
             <div class="view-toolbar">
                 <div class="toolbar-title">
-                    <h2><span id="ico-hdr-console"></span> 1-KLICK DISCORD IN-CLIENT INJECTOR</h2>
-                    <span class="toolbar-desc">Führe diesen Code direkt in der Discord Entwicklerkonsole aus.</span>
+                    <h2><span id="ico-hdr-console"></span> <span data-i18n="console_heading">1-KLICK DISCORD IN-CLIENT INJECTOR</span></h2>
+                    <span class="toolbar-desc" data-i18n="console_desc">Führe diesen Code direkt in der Discord Entwicklerkonsole aus.</span>
                 </div>
             </div>
 
@@ -465,7 +473,7 @@
                 <textarea id="console-code-area" readonly spellcheck="false"></textarea>
                 <div class="console-actions">
                     <button class="btn btn-emerald btn-block" id="btn-copy-console">
-                        <span id="ico-btn-copy"></span> 1-KLICK SKRIPT IN ZWISCHENABLAGE KOPIEREN
+                        <span id="ico-btn-copy"></span> <span data-i18n="console_btn_copy">1-KLICK SKRIPT IN ZWISCHENABLAGE KOPIEREN</span>
                     </button>
                 </div>
             </div>
@@ -475,18 +483,18 @@
         <section id="tab-logs" class="tab-view">
             <div class="view-toolbar">
                 <div class="toolbar-title">
-                    <h2><span id="ico-hdr-logs"></span> TERMINAL & SYSTEM-LOGS</h2>
-                    <span class="toolbar-desc">Echtzeit-Ausgabe der Discord RPC Pakete, Auto-Farm Schleifen und API-Events.</span>
+                    <h2><span id="ico-hdr-logs"></span> <span data-i18n="logs_heading">TERMINAL & SYSTEM-LOGS</span></h2>
+                    <span class="toolbar-desc" data-i18n="logs_desc">Echtzeit-Ausgabe der Discord RPC Pakete, Auto-Farm Schleifen und API-Events.</span>
                 </div>
                 <button class="btn btn-secondary" id="btn-clear-logs">
-                    <span id="ico-btn-clear"></span> LOGS LEEREN
+                    <span id="ico-btn-clear"></span> <span data-i18n="logs_btn_clear">LOGS LEEREN</span>
                 </button>
             </div>
 
             <div class="terminal-container card-3d">
                 <div class="terminal-logs" id="terminal-logs">
-                    <div class="log-line info">[DQS] GPU Engine & PyWebView Bridge initialisiert (Release V7.0.000)...</div>
-                    <div class="log-line success">[DQS] Authentifizierung bereit. 60 FPS Canvas aktiv.</div>
+                    <div class="log-line info">[DQS] GPU Engine & PyWebView Bridge initialisiert (Release V8.0.000)...</div>
+                    <div class="log-line success">[DQS] Authentifizierung bereit. 60 FPS Seasonal Engine aktiv.</div>
                 </div>
             </div>
         </section>
@@ -571,14 +579,41 @@
                     </div>
                 </div>
 
+                <!-- App Language Switcher (EN / DE / ES / RU) -->
+                <div class="profile-section profile-lang-section">
+                    <h5 class="section-title" data-i18n="profile_language">APP-SPRACHE</h5>
+                    <div class="profile-lang-grid" id="profile-lang-grid">
+                        <button type="button" class="lang-chip-btn" data-set-lang="en">🇺🇸 EN</button>
+                        <button type="button" class="lang-chip-btn" data-set-lang="de">🇩🇪 DE</button>
+                        <button type="button" class="lang-chip-btn" data-set-lang="es">🇪🇸 ES</button>
+                        <button type="button" class="lang-chip-btn" data-set-lang="ru">🇷🇺 RU</button>
+                    </div>
+                </div>
+
+                <!-- Seasonal Theme Selector -->
+                <div class="profile-section profile-season-section">
+                    <h5 class="section-title" data-i18n="profile_season_theme">SAISONALES DESIGN</h5>
+                    <select id="profile-season-select" class="profile-season-select">
+                        <option value="auto" data-i18n="season_auto">Auto (Kalender)</option>
+                        <option value="winter" data-i18n="season_winter">❄️ Winter Schnee</option>
+                        <option value="christmas" data-i18n="season_christmas">🎄 Weihnachts-Special</option>
+                        <option value="newyear" data-i18n="season_newyear">🎆 Silvester Feuerwerk</option>
+                        <option value="spring" data-i18n="season_spring">🌸 Frühlingsblüte</option>
+                        <option value="summer" data-i18n="season_summer">☀️ Sommer Sonne</option>
+                        <option value="autumn" data-i18n="season_autumn">🍂 Herbstlaub</option>
+                        <option value="halloween" data-i18n="season_halloween">🎃 Halloween Nacht</option>
+                        <option value="quantum" data-i18n="season_quantum">🌌 Quantum Nebula</option>
+                    </select>
+                </div>
+
                 <!-- Activity Card (Dynamic Live Activity) -->
                 <div class="profile-section">
-                    <h5 class="section-title">AKTIVITÄT</h5>
+                    <h5 class="section-title" data-i18n="profile_activity">AKTIVITÄT</h5>
                     <div class="activity-card activity-idle" id="profile-activity-card">
                         <div class="activity-game-icon-wrap" id="act-gamepad-icon"></div>
                         <div class="activity-details">
-                            <h4 class="activity-game-name" id="pop-act-game">DQS // Discord Quest Spoofer (V7.0.000)</h4>
-                            <p class="activity-state-sub" id="pop-act-state">Bereit für Quest-Simulation</p>
+                            <h4 class="activity-game-name" id="pop-act-game">DQS // Discord Quest Spoofer (V8.0.000)</h4>
+                            <p class="activity-state-sub" id="pop-act-state" data-i18n="profile_act_state">Bereit für Quest-Simulation</p>
                             <span class="activity-timer" id="pop-act-timer">Status: Standby • Discord RPC & Rust Core aktiv</span>
                         </div>
                     </div>
@@ -587,28 +622,31 @@
                 <!-- Profile Actions -->
                 <div class="profile-actions">
                     <button class="btn btn-blurple btn-block" id="btn-switch-account">
-                        <span id="ico-btn-user-switch"></span> ACCOUNT WECHSELN
+                        <span id="ico-btn-user-switch"></span> <span data-i18n="profile_switch_account">ACCOUNT WECHSELN</span>
                     </button>
                     <button class="btn btn-secondary btn-block" id="btn-copy-id">
-                        <span id="ico-btn-copy-id"></span> NUTZER-ID KOPIEREN
+                        <span id="ico-btn-copy-id"></span> <span data-i18n="profile_copy_id">NUTZER-ID KOPIEREN</span>
+                    </button>
+                    <button class="btn btn-gold-star btn-block" id="btn-star-github">
+                        ⭐ <span data-i18n="profile_star_github">STERN AUF GITHUB GEBEN (1-MANN-PROJEKT)</span>
                     </button>
                     <button class="btn btn-purple-glow btn-block" id="btn-open-github">
-                        <span id="ico-btn-github"></span> OFFIZIELLER GITHUB (V7.0.000)
+                        <span id="ico-btn-github"></span> <span data-i18n="profile_github">OFFIZIELLER GITHUB (V8.0.000)</span>
                     </button>
                     <div class="profile-action-row-split">
                         <button class="btn btn-secondary btn-half" id="btn-open-changelog" style="position: relative;">
-                            <span id="ico-btn-changelog"></span> CHANGELOG
+                            <span id="ico-btn-changelog"></span> <span data-i18n="profile_changelog">CHANGELOG</span>
                             <span class="yellow-ping-dot changelog-btn-ping hidden" id="btn-changelog-ping-dot" title="Neue Updates verfügbar"></span>
                         </button>
                         <button class="btn btn-blurple-glow btn-half" id="btn-manual-update">
-                            <span id="ico-btn-update"></span> UPDATES
+                            <span id="ico-btn-update"></span> <span data-i18n="profile_updates">UPDATES</span>
                         </button>
                     </div>
                 </div>
 
                 <div class="profile-footer-note">
-                    <span>DQS by Sandro (T3X / TNTIX)</span>
-                    <p>100% sauber wenn von GitHub geladen! Wer es woanders her hat ist selber schuld.</p>
+                    <span>DQS by Sandro (T3X / TNTIX) • V8.0.000</span>
+                    <p data-i18n="profile_footer_note">100% sauber wenn von GitHub geladen! Ein-Mann-Projekt — ein Stern auf GitHub unterstützt mich enorm!</p>
                 </div>
             </div>
         </div>
@@ -690,14 +728,14 @@
                     <div class="update-stat-card">
                         <span class="stat-card-label">INSTALLIERTE VERSION</span>
                         <div class="stat-card-val-row">
-                            <span class="stat-card-val" id="stat-cur-ver">V7.0.000</span>
+                            <span class="stat-card-val" id="stat-cur-ver">V8.0.000</span>
                             <span class="stat-card-tag local">Lokal</span>
                         </div>
                     </div>
                     <div class="update-stat-card">
                         <span class="stat-card-label">GITHUB NEUESTE VERSION</span>
                         <div class="stat-card-val-row">
-                            <span class="stat-card-val" id="stat-latest-ver">V7.0.000</span>
+                            <span class="stat-card-val" id="stat-latest-ver">V8.0.000</span>
                             <span class="stat-card-tag latest" id="tag-latest-source">GitHub API</span>
                         </div>
                     </div>
@@ -775,18 +813,57 @@
         </div>
     </div>
 
-    <!-- Update Notification Toast Banner (Top Notification) -->
-    <div id="update-toast-banner" class="update-toast-banner hidden">
+    <!-- Update Notification Toast Banner (Floating Top-Center with Dismiss & Ignore) -->
+    <div id="update-toast-banner" class="update-toast-banner update-banner-top-center hidden">
         <div class="update-toast-content">
             <span class="update-toast-icon"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 9V4s3.03.55 4 2c1.08 1.62 0 5 0 5"/></svg></span>
             <div class="update-toast-text">
-                <strong>Neues Update verfügbar: <span id="toast-new-version">V7.0.000</span>!</strong>
-                <span class="update-toast-sub">Klicke hier zum Anzeigen des Changelogs und Herunterladen.</span>
+                <strong><span data-i18n="update_banner_title">Neue Version verfügbar:</span> <span id="toast-new-version">V8.0.000</span>!</strong>
+                <span class="update-toast-sub" data-i18n="update_banner_sub">Klicke auf Update um die neueste Version zu installieren.</span>
             </div>
         </div>
         <div class="update-toast-actions">
-            <button class="btn btn-emerald btn-small" id="btn-toast-update-now">AKTUALISIEREN</button>
-            <button class="btn btn-secondary btn-small" id="btn-toast-update-dismiss">✕</button>
+            <button class="btn btn-emerald btn-small" id="btn-toast-update-now" data-i18n="update_banner_btn">UPDATE</button>
+            <button class="btn btn-secondary btn-small" id="btn-toast-update-ignore" data-i18n="update_banner_ignore">IGNORIEREN</button>
+            <button class="btn btn-secondary btn-small btn-toast-x" id="btn-toast-update-dismiss" data-i18n-title="update_banner_dismiss" title="Schließen">✕</button>
+        </div>
+    </div>
+
+    <!-- First-Launch Language Onboarding Modal -->
+    <div id="first-launch-lang-modal" class="modal-overlay hidden">
+        <div class="modal-box lang-onboarding-box">
+            <div class="lang-onboarding-glow"></div>
+            <div class="lang-onboarding-header">
+                <img src="DQS.png" alt="DQS" class="lang-onboarding-logo" onerror="this.src='../DQS.png'">
+                <h2 class="lang-onboarding-title" data-i18n="lang_modal_title">WELCOME TO DQS v8.0.000</h2>
+                <p class="lang-onboarding-sub" data-i18n="lang_modal_sub">Choose your preferred language to get started. You can change this anytime by clicking your profile.</p>
+            </div>
+            <div class="lang-onboarding-grid" id="onboarding-lang-grid">
+                <button type="button" class="lang-onboard-card" data-onboard-lang="en">
+                    <span class="lang-flag">🇺🇸</span>
+                    <span class="lang-title">English</span>
+                    <span class="lang-native-sub">Main / International</span>
+                </button>
+                <button type="button" class="lang-onboard-card" data-onboard-lang="de">
+                    <span class="lang-flag">🇩🇪</span>
+                    <span class="lang-title">Deutsch</span>
+                    <span class="lang-native-sub">German</span>
+                </button>
+                <button type="button" class="lang-onboard-card" data-onboard-lang="es">
+                    <span class="lang-flag">🇪🇸</span>
+                    <span class="lang-title">Español</span>
+                    <span class="lang-native-sub">Spanish</span>
+                </button>
+                <button type="button" class="lang-onboard-card" data-onboard-lang="ru">
+                    <span class="lang-flag">🇷🇺</span>
+                    <span class="lang-title">Русский</span>
+                    <span class="lang-native-sub">Russian</span>
+                </button>
+            </div>
+            <div class="lang-onboarding-footer">
+                <span class="lang-star-hint" data-i18n="lang_modal_star_hint">Solo-developer project • Please consider starring us on GitHub!</span>
+                <button type="button" class="btn btn-emerald btn-lg" id="btn-onboard-continue" data-i18n="lang_modal_continue">CONTINUE</button>
+            </div>
         </div>
     </div>
 
@@ -844,7 +921,7 @@
                     <img src="DQS.png" alt="DQS" class="modal-brand-icon" onerror="this.src='../DQS.png'">
                     <div>
                         <h3 class="license-modal-heading">DQS // LIZENZ & CREDITS</h3>
-                        <span class="license-modal-sub">RELEASE V7.0.000 • OPEN SOURCE INFORMATION</span>
+                        <span class="license-modal-sub">RELEASE V8.0.000 • OPEN SOURCE INFORMATION</span>
                     </div>
                 </div>
                 <div class="license-header-controls">

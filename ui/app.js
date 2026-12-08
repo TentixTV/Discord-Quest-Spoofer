@@ -4,7 +4,7 @@
  * 100% Emoji-free, Ultra-crisp High-DPI SVGs, Animated Discord Orbs
  */
 
-// ================= 1. NEXT-GEN FLUID QUANTUM AURORA & CYBER-MESH HORIZON ENGINE (v7.0.000) =================
+// ================= 1. NEXT-GEN SEASONAL FLUID QUANTUM AURORA ENGINE (v8.0.000) =================
 (function initQuantumAuroraEngine() {
     const canvas = document.getElementById('bg-canvas');
     if (!canvas) return;
@@ -39,32 +39,108 @@
         }
     });
 
-    // --- Quantum 3D Nodes ---
-    const nodeCount = 48;
-    const nodes = [];
-    const nodeColors = [
-        'rgba(0, 240, 255, ',     // Cyber Cyan
-        'rgba(88, 101, 242, ',    // Discord Blurple
-        'rgba(168, 85, 247, ',    // Quantum Violet
-        'rgba(255, 255, 255, ',    // Diamond White
-        'rgba(0, 230, 118, '      // Emerald Pulse
-    ];
-
-    for (let i = 0; i < nodeCount; i++) {
-        nodes.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            z: Math.random() * 400 + 60,
-            baseRadius: Math.random() * 1.8 + 0.7,
-            color: nodeColors[Math.floor(Math.random() * nodeColors.length)],
-            vx: (Math.random() - 0.5) * 0.4,
-            vy: (Math.random() - 0.5) * 0.35,
-            phase: Math.random() * Math.PI * 2,
-            isDiamond: (i % 7 === 0)
-        });
+    function getTheme() {
+        if (window.DQS_SEASONS && typeof window.DQS_SEASONS.getTheme === 'function') {
+            return window.DQS_SEASONS.getTheme();
+        }
+        return {
+            id: 'winter',
+            particleType: 'snow',
+            particleCount: 70,
+            glow1: 'rgba(56, 189, 248, 0.11)',
+            glow2: 'rgba(186, 230, 253, 0.05)',
+            waves: [
+                { c1: 'rgba(56, 189, 248, 0.20)', c2: 'rgba(14, 116, 144, 0.04)', crest: 'rgba(186, 230, 253, 0.65)', w: 1.5 },
+                { c1: 'rgba(99, 102, 241, 0.16)', c2: 'rgba(30, 58, 138, 0.03)', crest: 'rgba(147, 197, 253, 0.60)', w: 1.3 },
+                { c1: 'rgba(125, 211, 252, 0.18)', c2: 'rgba(2, 132, 199, 0.02)', crest: 'rgba(224, 242, 254, 0.85)', w: 1.8 }
+            ],
+            lineColor: 'rgba(186, 230, 253, '
+        };
     }
 
-    // --- Aurora Wave Configurations ---
+    // --- Dynamic Seasonal Particles + Fireworks Pool ---
+    let particles = [];
+    let fireworks = [];
+    let lastFireworkTime = 0;
+
+    function buildParticles() {
+        const theme = getTheme();
+        const count = theme.particleCount || 60;
+        const type = theme.particleType || 'snow';
+        particles = [];
+
+        const leafColors = ['#f97316', '#ef4444', '#f59e0b', '#d97706', '#fbbf24'];
+        const petalColors = ['#f9a8d4', '#fbcfe8', '#f472b6', '#fce7f3'];
+        const xmasColors = ['#ffffff', '#e0f2fe', '#fef08a', '#fca5a5', '#6ee7b7'];
+        const emberColors = ['#a855f7', '#f97316', '#c084fc', '#fb923c'];
+        const quantumColors = ['rgba(0, 240, 255, ', 'rgba(88, 101, 242, ', 'rgba(168, 85, 247, ', 'rgba(255, 255, 255, ', 'rgba(0, 230, 118, '];
+
+        for (let i = 0; i < count; i++) {
+            const p = {
+                x: Math.random() * w,
+                y: Math.random() * h,
+                z: Math.random() * 380 + 60,
+                size: Math.random() * 2.8 + 1.1,
+                phase: Math.random() * Math.PI * 2,
+                rot: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.04,
+                isDiamond: (i % 7 === 0),
+                isSparkle: (i % 5 === 0)
+            };
+
+            if (type === 'snow' || type === 'christmas_snow' || type === 'newyear_fireworks') {
+                p.vx = (Math.random() - 0.5) * 0.45;
+                p.vy = Math.random() * 1.15 + 0.45;
+                p.size = Math.random() * 2.6 + 0.9;
+                p.color = type === 'christmas_snow' ? xmasColors[i % xmasColors.length] : (i % 4 === 0 ? '#bae6fd' : '#ffffff');
+            } else if (type === 'petals') {
+                p.vx = Math.random() * 0.6 + 0.25;
+                p.vy = Math.random() * 0.9 + 0.45;
+                p.size = Math.random() * 4.5 + 3.0;
+                p.color = petalColors[i % petalColors.length];
+            } else if (type === 'leaves') {
+                p.vx = (Math.random() - 0.3) * 0.9;
+                p.vy = Math.random() * 1.1 + 0.5;
+                p.size = Math.random() * 5.5 + 3.5;
+                p.color = leafColors[i % leafColors.length];
+            } else if (type === 'fireflies') {
+                p.vx = (Math.random() - 0.5) * 0.5;
+                p.vy = (Math.random() - 0.5) * 0.45;
+                p.size = Math.random() * 2.4 + 1.2;
+                p.color = i % 3 === 0 ? '#38bdf8' : '#fde047';
+            } else if (type === 'embers') {
+                p.vx = (Math.random() - 0.5) * 0.55;
+                p.vy = -(Math.random() * 1.1 + 0.4);
+                p.size = Math.random() * 2.6 + 1.0;
+                p.color = emberColors[i % emberColors.length];
+            } else {
+                p.vx = (Math.random() - 0.5) * 0.4;
+                p.vy = (Math.random() - 0.5) * 0.35;
+                p.size = Math.random() * 1.8 + 0.7;
+                p.color = quantumColors[i % quantumColors.length];
+            }
+            particles.push(p);
+        }
+    }
+
+    buildParticles();
+    window.addEventListener('dqs-season-changed', buildParticles);
+
+    function spawnFirework() {
+        const cx = w * (0.15 + Math.random() * 0.7);
+        const cy = h * (0.12 + Math.random() * 0.38);
+        const palette = ['#fde047', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#fb923c'];
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const sparks = [];
+        const num = 24;
+        for (let i = 0; i < num; i++) {
+            const ang = (Math.PI * 2 * i) / num + (Math.random() - 0.5) * 0.15;
+            const spd = 1.2 + Math.random() * 2.6;
+            sparks.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, alpha: 1.0, size: 1.4 + Math.random() * 1.4 });
+        }
+        fireworks.push({ color, sparks });
+    }
+
     let time = 0;
     let lastTime = performance.now();
 
@@ -78,12 +154,10 @@
         let prevY = h;
 
         for (let x = 0; x <= w + step; x += step) {
-            // Interactive mouse repulsion/gravitational wave bending
             const distToMouse = Math.hypot(x - smoothMouseX, baseY - smoothMouseY);
             const mouseFactor = Math.max(0, 1 - distToMouse / 380);
             const mouseLift = Math.sin(distToMouse * 0.015 - time * 2) * (mouseFactor * 45);
 
-            // Harmonic multi-sine wave calculation
             const wave1 = Math.sin(x * freq + time * speed) * amp;
             const wave2 = Math.cos(x * freq * 0.55 - time * speed * 0.7) * (amp * 0.45);
             const wave3 = Math.sin((x + time * 30) * freq * 1.8) * (amp * 0.2);
@@ -103,7 +177,6 @@
         ctx.lineTo(w, h);
         ctx.closePath();
 
-        // Dual-color atmospheric gradient fill
         const grad = ctx.createLinearGradient(0, baseY - amp * 1.5, 0, h);
         grad.addColorStop(0, color1);
         grad.addColorStop(0.65, color2);
@@ -111,7 +184,6 @@
         ctx.fillStyle = grad;
         ctx.fill();
 
-        // Illuminated razor crest line
         ctx.beginPath();
         prevX = 0;
         prevY = h;
@@ -138,7 +210,6 @@
         ctx.strokeStyle = crestColor;
         ctx.lineWidth = crestWidth;
         ctx.stroke();
-
         ctx.restore();
     }
 
@@ -152,11 +223,12 @@
         lastTime = now;
         time += dt;
 
-        // Smooth mouse lerp
         smoothMouseX += (mouseX - smoothMouseX) * 0.065;
         smoothMouseY += (mouseY - smoothMouseY) * 0.065;
 
-        // Clear canvas
+        const theme = getTheme();
+        const type = theme.particleType || 'snow';
+
         ctx.clearRect(0, 0, w, h);
 
         // --- 1. Ambient Dynamic Gravitational Lens Glow ---
@@ -164,113 +236,170 @@
             smoothMouseX, smoothMouseY, 10,
             smoothMouseX, smoothMouseY, Math.max(280, w * 0.45)
         );
-        radialGlow.addColorStop(0, 'rgba(88, 101, 242, 0.08)');
-        radialGlow.addColorStop(0.5, 'rgba(0, 240, 255, 0.03)');
+        radialGlow.addColorStop(0, theme.glow1);
+        radialGlow.addColorStop(0.5, theme.glow2);
         radialGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = radialGlow;
         ctx.fillRect(0, 0, w, h);
 
-        // --- 2. Multi-Layered Fluid Quantum Aurora Ribbons ---
+        // --- 2. Multi-Layered Seasonal Aurora Ribbons ---
         ctx.globalCompositeOperation = 'screen';
-
-        // Wave 1: Deep Oceanic Discord Blurple Swell
-        drawAuroraWave(
-            h * 0.68, 65, 0.0022, 0.42,
-            'rgba(88, 101, 242, 0.18)', 'rgba(40, 48, 120, 0.04)',
-            'rgba(129, 140, 248, 0.55)', 1.4
-        );
-
-        // Wave 2: Ultraviolet Quantum Warp
-        drawAuroraWave(
-            h * 0.76, 52, 0.0031, -0.38,
-            'rgba(168, 85, 247, 0.15)', 'rgba(80, 30, 140, 0.02)',
-            'rgba(192, 132, 252, 0.65)', 1.2
-        );
-
-        // Wave 3: Neon Cyber Cyan Energetic Crest
-        drawAuroraWave(
-            h * 0.84, 40, 0.0042, 0.55,
-            'rgba(0, 240, 255, 0.16)', 'rgba(0, 120, 150, 0.02)',
-            'rgba(0, 240, 255, 0.85)', 1.8
-        );
-
+        const wv = theme.waves;
+        drawAuroraWave(h * 0.68, 65, 0.0022, 0.42, wv[0].c1, wv[0].c2, wv[0].crest, wv[0].w);
+        drawAuroraWave(h * 0.76, 52, 0.0031, -0.38, wv[1].c1, wv[1].c2, wv[1].crest, wv[1].w);
+        drawAuroraWave(h * 0.84, 40, 0.0042, 0.55, wv[2].c1, wv[2].c2, wv[2].crest, wv[2].w);
         ctx.globalCompositeOperation = 'source-over';
 
-        // --- 3. Quantum 3D Nodes & Constellation Filaments ---
+        // --- 3. Seasonal Particles ---
         const fov = 360;
         const projectedNodes = [];
 
-        for (let i = 0; i < nodeCount; i++) {
-            const n = nodes[i];
-            n.x += n.vx;
-            n.y += n.vy;
-            n.phase += 0.03;
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.phase += 0.028;
+            p.rot += p.rotSpeed;
 
-            // Screen wrap
-            if (n.x < 0) n.x = w;
-            if (n.x > w) n.x = 0;
-            if (n.y < 0) n.y = h;
-            if (n.y > h) n.y = 0;
+            if (type === 'snow' || type === 'christmas_snow' || type === 'newyear_fireworks') {
+                p.x += p.vx + Math.sin(p.phase * 0.7) * 0.35;
+                p.y += p.vy;
+                if (p.y > h + 10) { p.y = -10; p.x = Math.random() * w; }
+                if (p.x < -10) p.x = w + 10;
+                if (p.x > w + 10) p.x = -10;
 
-            // Parallax mouse depth shift
-            const pDx = (smoothMouseX - w / 2) * 0.022;
-            const pDy = (smoothMouseY - h / 2) * 0.022;
+                const scale = fov / (fov + p.z);
+                const r = Math.max(0.8, p.size * scale * (1 + Math.sin(p.phase) * 0.15));
+                const alpha = 0.42 + 0.48 * scale;
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = p.color;
+                ctx.shadowBlur = p.isSparkle ? 10 : 5;
+                ctx.shadowColor = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            } else if (type === 'petals' || type === 'leaves') {
+                p.x += p.vx + Math.sin(p.phase) * 0.6;
+                p.y += p.vy;
+                if (p.y > h + 15) { p.y = -15; p.x = Math.random() * w; }
+                if (p.x > w + 15) p.x = -15;
+                if (p.x < -15) p.x = w + 15;
 
-            const scale = fov / (fov + n.z);
-            const projX = (n.x - w / 2 + pDx) * scale + w / 2;
-            const projY = (n.y - h / 2 + pDy) * scale + h / 2;
-            const pulse = 1 + Math.sin(n.phase) * 0.28;
-            const radius = Math.max(0.6, n.baseRadius * scale * pulse);
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.globalAlpha = 0.72;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            } else if (type === 'fireflies' || type === 'embers') {
+                p.x += p.vx + Math.sin(p.phase) * 0.35;
+                p.y += p.vy;
+                if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+                if (p.y > h + 10) { p.y = -10; p.x = Math.random() * w; }
+                if (p.x < -10) p.x = w + 10;
+                if (p.x > w + 10) p.x = -10;
 
-            projectedNodes.push({ x: projX, y: projY, scale, radius, color: n.color, isDiamond: n.isDiamond });
-
-            // Draw Node
-            ctx.beginPath();
-            if (n.isDiamond) {
-                // Micro Cyber Diamond
-                const s = radius * 1.6;
-                ctx.moveTo(projX, projY - s);
-                ctx.lineTo(projX + s, projY);
-                ctx.lineTo(projX, projY + s);
-                ctx.lineTo(projX - s, projY);
-                ctx.closePath();
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+                const pulse = 0.4 + 0.6 * Math.abs(Math.sin(p.phase));
+                ctx.save();
+                ctx.globalAlpha = pulse * 0.85;
+                ctx.fillStyle = p.color;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size * (0.8 + pulse * 0.4), 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
             } else {
-                ctx.arc(projX, projY, radius, 0, Math.PI * 2);
-                ctx.fillStyle = n.color + '0.78)';
+                // Classic Quantum 3D Constellation Nodes
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0) p.x = w;
+                if (p.x > w) p.x = 0;
+                if (p.y < 0) p.y = h;
+                if (p.y > h) p.y = 0;
+
+                const pDx = (smoothMouseX - w / 2) * 0.022;
+                const pDy = (smoothMouseY - h / 2) * 0.022;
+                const scale = fov / (fov + p.z);
+                const projX = (p.x - w / 2 + pDx) * scale + w / 2;
+                const projY = (p.y - h / 2 + pDy) * scale + h / 2;
+                const pulse = 1 + Math.sin(p.phase) * 0.28;
+                const radius = Math.max(0.6, p.size * scale * pulse);
+                projectedNodes.push({ x: projX, y: projY, scale, radius, color: p.color, isDiamond: p.isDiamond });
+
+                ctx.beginPath();
+                if (p.isDiamond) {
+                    const s = radius * 1.6;
+                    ctx.moveTo(projX, projY - s);
+                    ctx.lineTo(projX + s, projY);
+                    ctx.lineTo(projX, projY + s);
+                    ctx.lineTo(projX - s, projY);
+                    ctx.closePath();
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+                } else {
+                    ctx.arc(projX, projY, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + '0.78)';
+                }
+                ctx.shadowBlur = 8 * scale;
+                ctx.shadowColor = p.color + '0.85)';
+                ctx.fill();
+                ctx.shadowBlur = 0;
             }
-            ctx.shadowBlur = 8 * scale;
-            ctx.shadowColor = n.color + '0.85)';
-            ctx.fill();
-            ctx.shadowBlur = 0;
         }
 
-        // Draw Inter-Node Constellation Connections
-        ctx.lineWidth = 0.75;
-        for (let i = 0; i < projectedNodes.length; i++) {
-            const p1 = projectedNodes[i];
-            for (let j = i + 1; j < projectedNodes.length; j++) {
-                const p2 = projectedNodes[j];
-                const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-                if (dist < 115) {
-                    const alpha = (1 - dist / 115) * 0.22 * Math.min(p1.scale, p2.scale);
-                    ctx.beginPath();
-                    ctx.moveTo(p1.x, p1.y);
-                    ctx.lineTo(p2.x, p2.y);
-                    ctx.strokeStyle = `rgba(0, 240, 255, ${alpha})`;
-                    ctx.stroke();
+        // Quantum Constellations
+        if (projectedNodes.length > 0) {
+            ctx.lineWidth = 0.75;
+            for (let i = 0; i < projectedNodes.length; i++) {
+                const p1 = projectedNodes[i];
+                for (let j = i + 1; j < projectedNodes.length; j++) {
+                    const p2 = projectedNodes[j];
+                    const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+                    if (dist < 115) {
+                        const alpha = (1 - dist / 115) * 0.22 * Math.min(p1.scale, p2.scale);
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `${theme.lineColor}${alpha})`;
+                        ctx.stroke();
+                    }
                 }
             }
+        }
 
-            // Connection to mouse
-            const distMouse = Math.hypot(p1.x - smoothMouseX, p1.y - smoothMouseY);
-            if (distMouse < 135) {
-                const alpha = (1 - distMouse / 135) * 0.3 * p1.scale;
-                ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(smoothMouseX, smoothMouseY);
-                ctx.strokeStyle = `rgba(88, 101, 242, ${alpha})`;
-                ctx.stroke();
+        // New Year / Silvester Subtle Fireworks Bursts
+        if (type === 'newyear_fireworks') {
+            if (now - lastFireworkTime > 2600 && fireworks.length < 3) {
+                lastFireworkTime = now;
+                spawnFirework();
+            }
+            for (let f = fireworks.length - 1; f >= 0; f--) {
+                const fw = fireworks[f];
+                let alive = false;
+                for (const sp of fw.sparks) {
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.vy += 0.025; // gravity
+                    sp.vx *= 0.985;
+                    sp.vy *= 0.985;
+                    sp.alpha -= 0.015;
+                    if (sp.alpha > 0.02) {
+                        alive = true;
+                        ctx.save();
+                        ctx.globalAlpha = sp.alpha * 0.75;
+                        ctx.fillStyle = fw.color;
+                        ctx.shadowBlur = 8;
+                        ctx.shadowColor = fw.color;
+                        ctx.beginPath();
+                        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+                if (!alive) fireworks.splice(f, 1);
             }
         }
 
@@ -317,6 +446,7 @@ const DQS = {
         this.setupTutorialModal();
         this.setupChangelogAndUpdateModals();
         this.setupOrbsLinks();
+        this.setupLanguageAndSeasons();
         this.initNotificationBadges();
 
         // Load data from bridge
@@ -507,17 +637,21 @@ const DQS = {
             if (elapsed >= totalDuration) {
                 clearInterval(timer);
                 if (bar) bar.style.width = '100%';
-                if (status) status.innerText = 'WILLKOMMEN BEI DQS v7.0.000 — BEREIT!';
+                if (status) status.innerText = 'WILLKOMMEN BEI DQS v8.0.000 — BEREIT!';
                 if (subTelemetry) subTelemetry.innerText = '[QUANTUM CORE ACTIVE]';
 
                 setTimeout(() => {
-                    // Trigger harmonic cinema crescendo with smooth crossfade
                     this.playTransitionCrescendo();
                     if (splash) splash.classList.add('splash-pop-exit');
                     if (root) root.classList.add('app-pop-enter');
                     setTimeout(() => {
                         if (splash && splash.parentNode) {
                             splash.parentNode.removeChild(splash);
+                        }
+                        // First-Launch Language Onboarding Picker!
+                        if (window.DQS_I18N && window.DQS_I18N.needsFirstLaunchPicker) {
+                            const lm = document.getElementById('first-launch-lang-modal');
+                            if (lm) lm.classList.remove('hidden');
                         }
                     }, 850);
                 }, 120);
@@ -531,7 +665,7 @@ const DQS = {
         const brandTrigger = document.getElementById('app-logo-trigger');
         const profilePing = document.getElementById('profile-changelog-ping-dot');
         const btnChangelogPing = document.getElementById('btn-changelog-ping-dot');
-        const currentVersion = '7.0.000';
+        const currentVersion = '8.0.000';
 
         // 1. First-Launch Yellow Ping Dot on Top-Left App Icon (ALWAYS after install / first launch)
         const hasSeenFirstLaunch = localStorage.getItem('dqs_first_launch_seen');
@@ -565,7 +699,7 @@ const DQS = {
         const btnChangelogPing = document.getElementById('btn-changelog-ping-dot');
         if (profilePing) profilePing.classList.add('hidden');
         if (btnChangelogPing) btnChangelogPing.classList.add('hidden');
-        localStorage.setItem('dqs_read_changelog_ver', '7.0.000');
+        localStorage.setItem('dqs_read_changelog_ver', '8.0.000');
 
         [profilePing, btnChangelogPing].forEach(el => {
             if (el) {
@@ -1237,11 +1371,14 @@ const DQS = {
         if (!container) return;
 
         const totalCount = this.cachedQuests.length;
-        const openQuests = this.cachedQuests.filter(q => !q.completed && !q.claimed);
-        const completedQuests = this.cachedQuests.filter(q => q.completed || q.claimed);
+        const openQuests = this.cachedQuests.filter(q => !q.completed && !q.claimed && !q.is_archived);
+        const completedQuests = this.cachedQuests.filter(q => q.completed || q.claimed || q.is_archived);
+        // Sort completed quests so active completed appear before archived/expired ones
+        completedQuests.sort((a, b) => (a.is_archived ? 1 : 0) - (b.is_archived ? 1 : 0));
 
         const openCount = openQuests.length;
         const completedCount = completedQuests.length;
+        const t = (k, v) => window.DQS_I18N ? window.DQS_I18N.t(k, v) : k;
 
         // Update count badges
         const countAll = document.getElementById('filter-count-all');
@@ -1253,10 +1390,10 @@ const DQS = {
         if (countOpen) countOpen.innerText = openCount;
         if (countCompleted) countCompleted.innerText = completedCount;
         if (summary) {
-            summary.innerText = `${totalCount} Quests (${openCount} offen, ${completedCount} erledigt)`;
+            summary.innerText = t('filter_summary', { total: totalCount, open: openCount, done: completedCount });
         }
 
-        let displayList = this.cachedQuests;
+        let displayList = [...openQuests, ...completedQuests];
         if (this.questFilter === 'open') {
             displayList = openQuests;
         } else if (this.questFilter === 'completed') {
@@ -1269,8 +1406,8 @@ const DQS = {
             container.innerHTML = `
                 <div class="quests-empty-state card-3d">
                     <div class="empty-icon-wrap">${I.quest}</div>
-                    <h3>KEINE AKTIVEN QUESTS GEFUNDEN</h3>
-                    <p>Auf diesem Account sind zurzeit keine Discord-Quests verfügbar.</p>
+                    <h3>${t('empty_no_quests_title')}</h3>
+                    <p>${t('empty_no_quests_desc')}</p>
                 </div>
             `;
             return;
@@ -1287,26 +1424,24 @@ const DQS = {
                             ${I.check}
                         </div>
                     </div>
-                    <h3 class="all-done-headline">DU HAST ALLE QUESTS ABGESCHLOSSEN!</h3>
-                    <p class="all-done-desc">
-                        Alle verfügbaren Discord-Quests auf diesem Account wurden vollständig erfüllt. Deine Discord Orbs und Belohnungen warten in Discord auf dich!
-                    </p>
+                    <h3 class="all-done-headline">${t('all_done_title')}</h3>
+                    <p class="all-done-desc">${t('all_done_desc')}</p>
                     <div class="all-done-stats-row">
                         <div class="all-done-stat-pill">
-                            <span class="stat-label">ERLEDIGTE QUESTS:</span>
+                            <span class="stat-label">${t('all_done_completed_lbl')}</span>
                             <strong class="stat-val emerald">${completedCount} / ${totalCount}</strong>
                         </div>
                         <div class="all-done-stat-pill">
-                            <span class="stat-label">STATUS:</span>
-                            <strong class="stat-val cyan">100% SYNCHRONISIERT</strong>
+                            <span class="stat-label">${t('all_done_status_lbl')}</span>
+                            <strong class="stat-val cyan">${t('all_done_synced')}</strong>
                         </div>
                     </div>
                     <div class="all-done-actions">
                         <button class="btn btn-secondary" id="btn-show-completed-quests">
-                            ${I.quest} ALLE ABGESCHLOSSENEN QUESTS ANZEIGEN (${completedCount})
+                            ${I.quest} ${t('all_done_show_completed', { count: completedCount })}
                         </button>
                         <button class="btn btn-blurple" id="btn-check-new-quests">
-                            ${I.refresh} JETZT AKTUALISIEREN
+                            ${I.refresh} ${t('all_done_refresh')}
                         </button>
                     </div>
                 </div>
@@ -1325,10 +1460,10 @@ const DQS = {
             container.innerHTML = `
                 <div class="quests-empty-state card-3d">
                     <div class="empty-icon-wrap">${I.quest}</div>
-                    <h3>NOCH KEINE ABGESCHLOSSENEN QUESTS</h3>
-                    <p>Du hast aktuell noch ${openCount} offene Quests vor dir. Wähle eine Quest oder nutze den Auto-Quest Completer!</p>
+                    <h3>${t('empty_no_quests_title')}</h3>
+                    <p>${t('empty_no_quests_desc')}</p>
                     <button class="btn btn-blurple" id="btn-show-open-from-empty">
-                        ${I.quest} OFFENE QUESTS ANZEIGEN (${openCount})
+                        ${I.quest} ${t('filter_open')} (${openCount})
                     </button>
                 </div>
             `;
@@ -1338,12 +1473,22 @@ const DQS = {
             return;
         }
 
+        let addedOldDivider = false;
         displayList.forEach((q, idx) => {
+            const isOld = Boolean(q.completed || q.claimed || q.is_archived);
+            if (this.questFilter === 'all' && isOld && !addedOldDivider && openCount > 0) {
+                addedOldDivider = true;
+                const divEl = document.createElement('div');
+                divEl.className = 'quests-old-divider';
+                divEl.innerHTML = `<span class="divider-line"></span><span class="divider-label">${t('card_old_section_label')} (${completedCount})</span><span class="divider-line"></span>`;
+                container.appendChild(divEl);
+            }
             const card = this.createQuestCard(q);
             card.classList.add('quest-card-plop-in');
-            card.style.animationDelay = `${idx * 0.04}s`;
-            if (q.completed || q.claimed) {
+            card.style.animationDelay = `${Math.min(idx, 12) * 0.035}s`;
+            if (isOld) {
                 card.classList.add('quest-completed');
+                if (q.is_archived) card.classList.add('quest-archived');
             }
             container.appendChild(card);
             this.attach3DTilt(card);
@@ -1559,9 +1704,10 @@ const DQS = {
             `;
         }
 
+        const t = (k, v) => window.DQS_I18N ? window.DQS_I18N.t(k, v) : k;
         let platformBadgeHtml = '';
         if (isCrossPlatform) {
-            platformBadgeHtml = `<span class="badge-tag platform-cross">${I.gamepad} CROSS-PLAY (PC & KONSOLE)</span>`;
+            platformBadgeHtml = `<span class="badge-tag platform-cross">${I.gamepad} ${t('card_crossplay')}</span>`;
         }
 
         let rewardBadgeHtml = '';
@@ -1574,11 +1720,11 @@ const DQS = {
         const taskCat = q.task_category || (isVideo ? 'VIDEO' : (taskType === 'PLAY_ACTIVITY' ? 'ACTIVITY' : 'GAME'));
         let catBadgeHtml = '';
         if (taskCat === 'VIDEO') {
-            catBadgeHtml = `<span class="badge-tag task-category video">${I.video} ${isMobile ? 'MOBIL-QUEST' : 'VIDEO-QUEST'}</span>`;
+            catBadgeHtml = `<span class="badge-tag task-category video">${I.video} ${isMobile ? t('card_mobile_quest') : t('card_video_quest')}</span>`;
         } else if (taskCat === 'ACTIVITY') {
-            catBadgeHtml = `<span class="badge-tag task-category activity">${I.quest} DISCORD ACTIVITY</span>`;
+            catBadgeHtml = `<span class="badge-tag task-category activity">${I.quest} ${t('card_activity_quest')}</span>`;
         } else {
-            catBadgeHtml = `<span class="badge-tag task-category game">${I.gamepad} SPIEL-QUEST</span>`;
+            catBadgeHtml = `<span class="badge-tag task-category game">${I.gamepad} ${t('card_game_quest')}</span>`;
         }
 
         const hasNitro = Boolean(q.has_nitro || this.currentUser?.has_nitro);
@@ -1629,14 +1775,14 @@ const DQS = {
                     <span class="quest-game-title">${gameTitle}</span>
                     ${catBadgeHtml}
                     ${platformBadgeHtml}
-                    ${completed || claimed ? `<span class="badge-tag completed-badge">${I.check} ERFÜLLT</span>` : ''}
+                    ${q.is_archived ? `<span class="badge-tag archived-badge">${I.clock} ${t('card_archived')}</span>` : ((completed || claimed) ? `<span class="badge-tag completed-badge">${I.check} ${t('card_completed')}</span>` : '')}
                     <span class="badge-tag task">${taskIcon} ${taskLabel}</span>
                     ${rewardBadgeHtml}
-                    ${isMobile ? `<span class="badge-tag mobile-task">${I.gamepad} MOBILGERÄT (ANDROID)</span>` : ''}
+                    ${isMobile ? `<span class="badge-tag mobile-task">${I.gamepad} ${t('card_mobile_badge')}</span>` : ''}
                     ${isMultiGame ? `<span class="badge-tag multi">${I.gamepad} MULTI-GAME (${q.supported_applications.length})</span>` : ''}
-                    <span class="badge-tag required-game">${I.gamepad} BENÖTIGT: <strong class="req-game-name">${q.required_game_name || gameTitle}</strong></span>
-                    ${!isVideo && q.required_exe ? `<span class="badge-tag process-exe">PROZESS: <code class="req-exe-name">${q.required_exe}</code></span>` : ''}
-                    <span class="badge-tag duration">${I.clock} DAUER: <strong>${q.duration_text || (isVideo ? '(ca. 30 Sek.)' : '(ca. 15 Min.)')}</strong></span>
+                    <span class="badge-tag required-game">${I.gamepad} ${t('card_required')} <strong class="req-game-name">${q.required_game_name || gameTitle}</strong></span>
+                    ${!isVideo && q.required_exe ? `<span class="badge-tag process-exe">${t('card_process')} <code class="req-exe-name">${q.required_exe}</code></span>` : ''}
+                    <span class="badge-tag duration">${I.clock} ${t('card_duration')} <strong>${q.duration_text || (isVideo ? '(ca. 30 Sek.)' : '(ca. 15 Min.)')}</strong></span>
                     ${orbBadgeHtml}
                 </div>
                 <div class="quest-name-sub">${questName}</div>
@@ -1693,24 +1839,24 @@ const DQS = {
             actBox.innerHTML = '';
             const curPlatform = q._user_selected_platform || 'DESKTOP';
 
-            if (claimed) {
-                actBox.innerHTML = `<button class="btn btn-claimed" disabled>${I.check} EINGELÖST</button>`;
+            if (claimed || q.is_archived) {
+                actBox.innerHTML = `<button class="btn btn-claimed" disabled>${I.check} ${q.is_archived ? t('card_archived') : t('card_claimed_btn')}</button>`;
                 return;
             }
             if (completed) {
                 const btnClaim = document.createElement('button');
                 btnClaim.className = 'btn btn-emerald';
-                btnClaim.innerHTML = `${I.gift} BELOHNUNG ABHOLEN`;
+                btnClaim.innerHTML = `${I.gift} ${t('card_claim_btn')}`;
                 btnClaim.onclick = async () => {
-                    btnClaim.innerHTML = `Löst ein...`;
+                    btnClaim.innerHTML = t('card_claiming');
                     const res = await window.pywebview.api.claim_quest(qid);
                     if (res && res.code) {
                         try {
                             await navigator.clipboard.writeText(res.code);
                         } catch (err) {}
-                        alert(`In-Game Belohnung freigeschaltet!\n\nFreischalt-Code: ${res.code}\n(Code wurde automatisch in die Zwischenablage kopiert!)`);
+                        alert(`In-Game Reward Unlocked!\n\nCode: ${res.code}`);
                     } else if (rewardType === 'AVATAR_DECO') {
-                        alert(`Avatar-Dekoration "${rewardName}" erfolgreich und dauerhaft in deinem Discord-Inventar freigeschaltet!`);
+                        alert(`Avatar Decoration "${rewardName}" unlocked!`);
                     }
                     this.refreshQuests();
                 };
@@ -1723,7 +1869,7 @@ const DQS = {
                 const btnExp = document.createElement('button');
                 btnExp.id = `btn-exp-${qid}`;
                 btnExp.className = 'btn btn-cyan';
-                btnExp.innerHTML = `${I.autofarm} ${isMobile ? 'EXPRESS (MOBIL)' : 'EXPRESS (5s)'}`;
+                btnExp.innerHTML = `${I.autofarm} ${isMobile ? t('card_express_mobile') : t('card_express_5s')}`;
                 btnExp.onclick = () => {
                     this.startExpressQuest(qid, targetSeconds || 30, gameTitle, isMobile);
                 };
@@ -1732,7 +1878,7 @@ const DQS = {
                 if (videoUrl) {
                     const btnVid = document.createElement('button');
                     btnVid.className = 'btn btn-secondary';
-                    btnVid.innerHTML = `${I.video} VIDEO ANSCHAUEN`;
+                    btnVid.innerHTML = `${I.video} ${t('card_watch_video')}`;
                     btnVid.onclick = () => {
                         this.openVideoModal(qid, gameTitle, questName, videoUrl, targetSeconds, true, isMobile, q);
                     };
@@ -1743,19 +1889,19 @@ const DQS = {
                 const btnCons = document.createElement('button');
                 btnCons.className = 'btn btn-purple-glow';
                 btnCons.id = `btn-cons-track-${qid}`;
-                btnCons.innerHTML = `${I.gamepad} KONSOLE-TRACKING STARTEN`;
+                btnCons.innerHTML = `${I.gamepad} ${t('card_console_track')}`;
                 btnCons.onclick = async () => {
-                    btnCons.innerHTML = `Verbinde Konsole...`;
+                    btnCons.innerHTML = t('card_console_connecting');
                     btnCons.disabled = true;
                     const res = await window.pywebview.api.start_console_quest(qid);
                     if (res && res.success) {
                         btnCons.className = 'btn btn-emerald';
-                        btnCons.innerHTML = `${I.check} KONSOLE VERBUNDEN`;
-                        alert(`Konsole-Tracking aktiviert!\n\nDiscord trackt deinen Spielfortschritt jetzt automatisch über dein verknüpftes Konsolenkonto (Xbox / PlayStation).`);
+                        btnCons.innerHTML = `${I.check} ${t('card_console_connected')}`;
+                        alert(`Console tracking activated!`);
                     } else {
                         btnCons.disabled = false;
-                        btnCons.innerHTML = `${I.gamepad} KONSOLE-TRACKING ERNEUT VERSUCHEN`;
-                        alert(`Hinweis zum Konsole-Tracking:\n${res?.error || 'Stelle sicher, dass dein Xbox- oder PlayStation-Konto in Discord unter Benutzereinstellungen -> Verknüpfungen verbunden ist.'}`);
+                        btnCons.innerHTML = `${I.gamepad} ${t('card_console_retry')}`;
+                        alert(`Console tracking note:\n${res?.error || 'Make sure your Xbox or PlayStation account is linked in Discord Settings -> Connections.'}`);
                     }
                 };
                 actBox.appendChild(btnCons);
@@ -1763,7 +1909,7 @@ const DQS = {
                 // Quick button to switch back to PC simulation
                 const btnSimFallback = document.createElement('button');
                 btnSimFallback.className = 'btn btn-secondary';
-                btnSimFallback.innerHTML = `💻 Lieber am PC simulieren`;
+                btnSimFallback.innerHTML = `💻 ${t('card_pc_fallback')}`;
                 btnSimFallback.onclick = () => {
                     q._user_selected_platform = 'DESKTOP';
                     const deskPill = card.querySelector(`#plat-desk-${qid}`);
@@ -1777,7 +1923,7 @@ const DQS = {
                 // Desktop Game Simulation
                 const btnSim = document.createElement('button');
                 btnSim.className = 'btn btn-emerald';
-                btnSim.innerHTML = `${I.play} ${isCrossPlatform ? 'PC SIMULIEREN' : 'SIMULIEREN'}`;
+                btnSim.innerHTML = `${I.play} ${isCrossPlatform ? t('card_pc_simulate') : t('card_simulate')}`;
                 btnSim.onclick = () => {
                     const targetAppId = q.selected_app?.id || q.required_app_id || appId;
                     const targetTitle = q.selected_app?.name || q.required_game_name || q.sim_game_title || gameTitle;
@@ -1789,7 +1935,7 @@ const DQS = {
                 if (hasTrailer && q.trailer_url) {
                     const btnTrailer = document.createElement('button');
                     btnTrailer.className = 'btn btn-trailer-watch';
-                    btnTrailer.innerHTML = `${I.video} TRAILER`;
+                    btnTrailer.innerHTML = `${I.video} ${t('card_trailer')}`;
                     btnTrailer.onclick = () => {
                         this.openVideoModal(qid, gameTitle, `${questName} (Trailer)`, q.trailer_url, 30, false, false, q);
                     };
@@ -1801,9 +1947,9 @@ const DQS = {
             if (!enrolled) {
                 const btnEnroll = document.createElement('button');
                 btnEnroll.className = 'btn btn-blurple';
-                btnEnroll.innerHTML = `${I.quest} ANNEHMEN`;
+                btnEnroll.innerHTML = `${I.quest} ${t('card_enroll')}`;
                 btnEnroll.onclick = async () => {
-                    btnEnroll.innerHTML = `Nimmt an...`;
+                    btnEnroll.innerHTML = t('card_enrolling');
                     await window.pywebview.api.enroll_quest(qid);
                     this.refreshQuests();
                 };
@@ -2196,6 +2342,46 @@ const DQS = {
 
         videoEl.src = videoUrl;
         videoEl.currentTime = 0;
+
+        // Live Discord Video Progress Sync while actually watching the video!
+        let lastSyncedSec = -5;
+        let syncedCompleted = false;
+        videoEl.ontimeupdate = async () => {
+            if (!isVideoTask || syncedCompleted) return;
+            const cur = videoEl.currentTime || 0;
+            const tgt = Math.max(1, targetSec || videoEl.duration || 30);
+            if (cur - lastSyncedSec >= 4.5 || cur >= tgt) {
+                lastSyncedSec = cur;
+                const pct = Math.min(100, Math.round((cur / tgt) * 100));
+                if (statusText) {
+                    statusText.innerText = `${window.DQS_I18N ? window.DQS_I18N.t('videos_live_sync_active') : 'LIVE SYNC'} (${pct}%)`;
+                }
+                try {
+                    const res = await window.pywebview?.api?.send_video_progress(qid, Math.min(cur, tgt), this.videoModalIsMobile);
+                    if (res && res.completed) {
+                        syncedCompleted = true;
+                        if (statusText) statusText.innerText = `✓ ${window.DQS_I18N ? window.DQS_I18N.t('videos_synced_done') : 'VIDEO-QUEST 100% ERFÜLLT!'}`;
+                        this.refreshQuests(true);
+                    }
+                } catch (_) {}
+            }
+        };
+        videoEl.onended = async () => {
+            if (!isVideoTask || syncedCompleted) return;
+            const tgt = Math.max(1, targetSec || videoEl.duration || 30);
+            try {
+                await window.pywebview?.api?.send_video_progress(qid, tgt, this.videoModalIsMobile);
+                syncedCompleted = true;
+                if (statusText) statusText.innerText = `✓ ${window.DQS_I18N ? window.DQS_I18N.t('videos_synced_done') : 'VIDEO-QUEST 100% ERFÜLLT!'}`;
+                this.refreshQuests(true);
+            } catch (_) {}
+        };
+        videoEl.onerror = () => {
+            if (statusText && isVideoTask) {
+                statusText.innerText = 'CDN STREAM BLOCKIERT — NUTZE EXPRESS (5s) BUTTON!';
+            }
+        };
+
         videoEl.play().catch(() => {});
 
         modal.classList.remove('hidden');
@@ -2205,6 +2391,9 @@ const DQS = {
         const modal = document.getElementById('video-modal');
         const videoEl = document.getElementById('discord-video-player');
         if (videoEl) {
+            videoEl.ontimeupdate = null;
+            videoEl.onended = null;
+            videoEl.onerror = null;
             videoEl.pause();
             videoEl.src = '';
         }
@@ -2512,8 +2701,9 @@ const DQS = {
             });
         }
 
-        // Toast Banner actions
+        // Toast Banner actions (Top-Center: Update, Ignore Version, Dismiss X)
         const btnToastUpdate = document.getElementById('btn-toast-update-now');
+        const btnToastIgnore = document.getElementById('btn-toast-update-ignore');
         const btnToastDismiss = document.getElementById('btn-toast-update-dismiss');
         const toastBanner = document.getElementById('update-toast-banner');
 
@@ -2523,11 +2713,106 @@ const DQS = {
                 this.checkForUpdates(true);
             });
         }
+        if (btnToastIgnore) {
+            btnToastIgnore.addEventListener('click', () => {
+                if (this._latestVersionTag) {
+                    try { localStorage.setItem('dqs_ignored_update_version', this._latestVersionTag); } catch (_) {}
+                }
+                if (toastBanner) toastBanner.classList.add('hidden');
+            });
+        }
         if (btnToastDismiss) {
             btnToastDismiss.addEventListener('click', () => {
                 if (toastBanner) toastBanner.classList.add('hidden');
             });
         }
+    },
+
+    // --- 4-Language Switcher, First-Launch Onboarding, Seasonal Themes & Star Button ---
+    setupLanguageAndSeasons() {
+        if (window.DQS_I18N) {
+            window.DQS_I18N.applyToDOM();
+        }
+
+        // Profile Popout Language Buttons
+        document.querySelectorAll('[data-set-lang]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.getAttribute('data-set-lang');
+                if (window.DQS_I18N) window.DQS_I18N.setLanguage(lang, true);
+            });
+        });
+
+        // First-Launch Onboarding Modal Language Cards
+        const onboardModal = document.getElementById('first-launch-lang-modal');
+        const onboardCards = document.querySelectorAll('[data-onboard-lang]');
+        const btnContinue = document.getElementById('btn-onboard-continue');
+        let chosenOnboardLang = window.DQS_I18N ? window.DQS_I18N.lang : 'en';
+
+        const highlightOnboard = (l) => {
+            onboardCards.forEach(c => c.classList.toggle('active', c.getAttribute('data-onboard-lang') === l));
+        };
+        highlightOnboard(chosenOnboardLang);
+
+        onboardCards.forEach(card => {
+            card.addEventListener('click', () => {
+                chosenOnboardLang = card.getAttribute('data-onboard-lang');
+                highlightOnboard(chosenOnboardLang);
+                if (window.DQS_I18N) window.DQS_I18N.setLanguage(chosenOnboardLang, false);
+            });
+        });
+
+        if (btnContinue) {
+            btnContinue.addEventListener('click', () => {
+                if (window.DQS_I18N) window.DQS_I18N.setLanguage(chosenOnboardLang, true);
+                if (onboardModal) onboardModal.classList.add('hidden');
+            });
+        }
+
+        // Seasonal Theme Switcher in Profile Popout
+        const seasonSelect = document.getElementById('profile-season-select');
+        if (seasonSelect && window.DQS_SEASONS) {
+            seasonSelect.value = window.DQS_SEASONS.mode;
+            seasonSelect.addEventListener('change', (e) => {
+                window.DQS_SEASONS.setSeasonMode(e.target.value);
+                this.updateSeasonBadge();
+            });
+        }
+        this.updateSeasonBadge();
+
+        // Star on GitHub button in Profile Popout
+        const btnStar = document.getElementById('btn-star-github');
+        if (btnStar) {
+            btnStar.addEventListener('click', () => {
+                window.pywebview?.api?.open_url('https://github.com/TentixTV/Discord-Quest-Spoofer');
+            });
+        }
+
+        // Auto-Watch All Videos button in Videos Tab
+        const btnAutoWatchAll = document.getElementById('btn-auto-watch-all-videos');
+        if (btnAutoWatchAll) {
+            btnAutoWatchAll.addEventListener('click', async () => {
+                const openVids = (this.cachedQuests || []).filter(q => !q.completed && !q.claimed && !q.is_archived && q.is_video_task);
+                if (openVids.length === 0) {
+                    alert(window.DQS_I18N ? window.DQS_I18N.t('videos_empty_desc') : 'Keine offenen Video-Quests gefunden.');
+                    return;
+                }
+                btnAutoWatchAll.disabled = true;
+                for (const vq of openVids) {
+                    this.startExpressQuest(vq.id, vq.target_seconds || 30, vq.game_title || 'Video', Boolean(vq.is_mobile_task));
+                    await new Promise(r => setTimeout(r, 6500));
+                }
+                btnAutoWatchAll.disabled = false;
+                this.refreshQuests(true);
+            });
+        }
+    },
+
+    updateSeasonBadge() {
+        const pill = document.getElementById('season-header-pill');
+        if (!pill || !window.DQS_SEASONS) return;
+        const theme = window.DQS_SEASONS.getTheme();
+        const label = window.DQS_I18N ? window.DQS_I18N.t(theme.i18nKey) : theme.id.toUpperCase();
+        pill.innerText = `${theme.icon} ${label.toUpperCase()}`;
     },
 
     // --- Discord Orbs Link & Live Counter ---
@@ -2714,8 +2999,9 @@ const DQS = {
             // Populate live data
             this._updateDownloadUrl = res.download_url;
             this._latestReleaseUrl = res.html_url || 'https://github.com/TentixTV/Discord-Quest-Spoofer/releases';
+            this._latestVersionTag = res.latest_version || '';
 
-            if (statCur) statCur.innerText = res.current_version || 'V7.0.000';
+            if (statCur) statCur.innerText = res.current_version || 'V8.0.000';
             if (statLatest) statLatest.innerText = res.latest_version || res.current_version;
             if (tagLatestSource) tagLatestSource.innerText = 'GitHub Live API';
 
@@ -2763,7 +3049,8 @@ const DQS = {
 
             // Buttons - 100% SVG Icons, 0% Emojis
             if (hasNewer) {
-                if (!isManual && toastBanner) {
+                const ignoredVer = localStorage.getItem('dqs_ignored_update_version');
+                if (!isManual && toastBanner && ignoredVer !== res.latest_version) {
                     const toastVer = document.getElementById('toast-new-version');
                     if (toastVer) toastVer.innerText = res.latest_version;
                     toastBanner.classList.remove('hidden');
@@ -2846,12 +3133,35 @@ const DQS = {
     // --- Videos Tab ---
     renderVideosTab(quests) {
         const I = window.DQS_ICONS;
+        const t = (k, v) => window.DQS_I18N ? window.DQS_I18N.t(k, v) : k;
         const container = document.getElementById('videos-list');
+        if (!container) return;
         container.innerHTML = '';
 
-        quests.forEach(q => {
+        // Show only quests with real video tasks or trailers, open first & completed/old greyed out at bottom
+        const videoQuests = (quests || []).filter(q => Boolean(q.is_video_task || q.video_url || q.trailer_url));
+        videoQuests.sort((a, b) => {
+            const aOld = (a.completed || a.claimed || a.is_archived) ? 1 : 0;
+            const bOld = (b.completed || b.claimed || b.is_archived) ? 1 : 0;
+            if (aOld !== bOld) return aOld - bOld;
+            return (b.is_video_task ? 1 : 0) - (a.is_video_task ? 1 : 0);
+        });
+
+        if (videoQuests.length === 0) {
+            container.innerHTML = `
+                <div class="quests-empty-state card-3d">
+                    <div class="empty-icon-wrap">${I.video}</div>
+                    <h3>${t('videos_empty_title')}</h3>
+                    <p>${t('videos_empty_desc')}</p>
+                </div>
+            `;
+            return;
+        }
+
+        videoQuests.forEach(q => {
             const card = document.createElement('div');
-            card.className = 'quest-card';
+            const isOld = Boolean(q.completed || q.claimed || q.is_archived);
+            card.className = `quest-card ${isOld ? 'quest-completed' : ''} ${q.is_archived ? 'quest-archived' : ''}`;
             const qid = q.id;
             const gameTitle = q.game_title;
             const questName = q.quest_name;
@@ -2861,17 +3171,15 @@ const DQS = {
             const targetSec = q.target_seconds || 30;
 
             const b64Tile = window.DQS_EMBEDDED_ASSETS?.tiles?.[qid];
-            const tileSrc = b64Tile || `assets/quests/tiles/${qid}.png`;
+            const tileSrc = b64Tile || q.best_artwork_url || q.tile_url || `assets/quests/tiles/${qid}.png`;
 
             let formatDesc = '';
             if (isVideoTask) {
                 formatDesc = isMobile 
-                    ? 'Format: Mobilgerät Video-Aufgabe (Android) | Express: ~5 Sek.' 
-                    : 'Format: 720p HD MP4 (Offizieller Discord Video-Stream) | Express: ~5 Sek.';
-            } else if (videoUrl) {
-                formatDesc = 'Format: Offizieller HD Trailer & Vorschau | Gameplay-Quest: ~15 Min.';
+                    ? 'Android Mobile Video Quest • Live Sync / Express (~5s)' 
+                    : '720p HD MP4 Discord Video Stream • Live Sync / Express (~5s)';
             } else {
-                formatDesc = 'Format: Standard Discord Game Quest | Gameplay-Quest: ~15 Min.';
+                formatDesc = 'Official HD Game Trailer • Gameplay Quest (~15 Min.)';
             }
 
             card.innerHTML = `
@@ -2881,57 +3189,60 @@ const DQS = {
                 <div class="quest-info-wrap">
                     <div class="quest-header-row">
                         <span class="quest-game-title">${gameTitle} - ${questName}</span>
-                        ${isMobile ? `<span class="badge-tag mobile-task">${I.gamepad} MOBILGERÄT</span>` : ''}
+                        ${isOld ? `<span class="badge-tag completed-badge">${I.check} ${q.is_archived ? t('card_archived') : t('card_completed')}</span>` : ''}
+                        ${isMobile ? `<span class="badge-tag mobile-task">${I.gamepad} ${t('card_mobile_badge')}</span>` : ''}
                     </div>
                     <div class="quest-name-sub" style="margin-top:4px;">${formatDesc}</div>
                 </div>
                 <div class="quest-actions-wrap">
-                    ${isVideoTask ? `
+                    ${isOld ? `<button class="btn btn-claimed" disabled>${I.check} ${q.claimed ? t('card_claimed_btn') : t('card_completed')}</button>` : (isVideoTask ? `
                         ${videoUrl ? `
                             <button class="btn btn-secondary" id="vid-play-${qid}">
-                                ${I.play} 720P HD VIDEO ANSCHAUEN
+                                ${I.play} ${t('videos_play_btn')}
                             </button>
                         ` : ''}
                         <button class="btn btn-cyan" id="exp-btn-${qid}">
-                            ${I.autofarm} ${isMobile ? 'EXPRESS (MOBIL)' : 'EXPRESS-ABSCHLUSS (5s)'}
+                            ${I.autofarm} ${isMobile ? t('card_express_mobile') : t('card_express_5s')}
                         </button>
                     ` : `
                         ${videoUrl ? `
                             <button class="btn btn-secondary" id="vid-play-${qid}">
-                                ${I.play} TRAILER ANSEHEN
+                                ${I.play} ${t('videos_trailer_btn')}
                             </button>
                         ` : ''}
                         <button class="btn btn-emerald" id="sim-btn-${qid}">
-                            ${I.gamepad} IM SIMULATOR STARTEN
+                            ${I.gamepad} ${t('videos_sim_btn')}
                         </button>
-                    `}
+                    `)}
                 </div>
             `;
 
-            if (videoUrl) {
-                const vidBtn = card.querySelector(`#vid-play-${qid}`);
-                if (vidBtn) {
-                    vidBtn.onclick = () => {
-                        this.openVideoModal(qid, gameTitle, questName, videoUrl, targetSec, isVideoTask, isMobile, q);
-                    };
+            if (!isOld) {
+                if (videoUrl) {
+                    const vidBtn = card.querySelector(`#vid-play-${qid}`);
+                    if (vidBtn) {
+                        vidBtn.onclick = () => {
+                            this.openVideoModal(qid, gameTitle, questName, videoUrl, targetSec, isVideoTask, isMobile, q);
+                        };
+                    }
                 }
-            }
-            if (isVideoTask) {
-                const expBtn = card.querySelector(`#exp-btn-${qid}`);
-                if (expBtn) {
-                    expBtn.onclick = () => {
-                        this.startExpressQuest(qid, targetSec, gameTitle, isMobile);
-                    };
-                }
-            } else {
-                const simBtn = card.querySelector(`#sim-btn-${qid}`);
-                if (simBtn) {
-                    simBtn.onclick = () => {
-                        const targetAppId = q.selected_app?.id || q.required_app_id || q.app_id || '';
-                        const targetTitle = q.selected_app?.name || q.required_game_name || q.sim_game_title || gameTitle;
-                        const targetExe = q.selected_app?.exe || q.required_exe || '';
-                        this.simulateQuest(targetAppId, targetTitle, targetExe, qid);
-                    };
+                if (isVideoTask) {
+                    const expBtn = card.querySelector(`#exp-btn-${qid}`);
+                    if (expBtn) {
+                        expBtn.onclick = () => {
+                            this.startExpressQuest(qid, targetSec, gameTitle, isMobile);
+                        };
+                    }
+                } else {
+                    const simBtn = card.querySelector(`#sim-btn-${qid}`);
+                    if (simBtn) {
+                        simBtn.onclick = () => {
+                            const targetAppId = q.selected_app?.id || q.required_app_id || q.app_id || '';
+                            const targetTitle = q.selected_app?.name || q.required_game_name || q.sim_game_title || gameTitle;
+                            const targetExe = q.selected_app?.exe || q.required_exe || '';
+                            this.simulateQuest(targetAppId, targetTitle, targetExe, qid);
+                        };
+                    }
                 }
             }
 
