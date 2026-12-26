@@ -78,9 +78,9 @@
 Everyone who stars this repository among the **first 100 stargazers** is automatically added here with their `@username` as a thank you for supporting this solo-dev project from the start!
 
 <!-- OG_SUPPORTERS_START -->
-**🌟 OG Supporters (3 / 100):**
+**🌟 OG Supporters (4 / 100):**
 
-[@TentixTV](https://github.com/TentixTV) • [@LoserKing1911](https://github.com/LoserKing1911) • [@EnergyBal](https://github.com/EnergyBal)
+[@TentixTV](https://github.com/TentixTV) • [@LoserKing1911](https://github.com/LoserKing1911) • [@EnergyBal](https://github.com/EnergyBal) • [@lopykraft-creator](https://github.com/lopykraft-creator)
 <!-- OG_SUPPORTERS_END -->
 
 ---

@@ -78,9 +78,9 @@
 Jeder, der diesem Repository unter den **ersten 100 Sternen** einen Stern gibt, wird hier als Dankeschön automatisch mit seinem `@Benutzernamen` als OG Supporter geehrt!
 
 <!-- OG_SUPPORTERS_START -->
-**🌟 OG Supporters (3 / 100):**
+**🌟 OG Supporters (4 / 100):**
 
-[@TentixTV](https://github.com/TentixTV) • [@LoserKing1911](https://github.com/LoserKing1911) • [@EnergyBal](https://github.com/EnergyBal)
+[@TentixTV](https://github.com/TentixTV) • [@LoserKing1911](https://github.com/LoserKing1911) • [@EnergyBal](https://github.com/EnergyBal) • [@lopykraft-creator](https://github.com/lopykraft-creator)
 <!-- OG_SUPPORTERS_END -->
 
 ---

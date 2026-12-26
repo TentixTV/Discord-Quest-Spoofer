@@ -78,9 +78,9 @@
 ¡Todos los que den una estrella entre los **primeros 100 usuarios** se añaden automáticamente aquí con su `@usuario` como agradecimiento por apoyar este proyecto desde el inicio!
 
 <!-- OG_SUPPORTERS_START -->
-**🌟 OG Supporters (3 / 100):**
+**🌟 OG Supporters (4 / 100):**
 
-[@TentixTV](https://github.com/TentixTV) • [@LoserKing1911](https://github.com/LoserKing1911) • [@EnergyBal](https://github.com/EnergyBal)
+[@TentixTV](https://github.com/TentixTV) • [@LoserKing1911](https://github.com/LoserKing1911) • [@EnergyBal](https://github.com/EnergyBal) • [@lopykraft-creator](https://github.com/lopykraft-creator)
 <!-- OG_SUPPORTERS_END -->
 
 ---
